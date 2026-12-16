@@ -1,0 +1,49 @@
+{% extends "blogs/base.html" %}
+{% block title %}Sign in — Lin's World{% endblock %}
+{% block description %}Sign in to publish new notes and edit the notes you own on Lin's World.{% endblock %}
+{% block body_class %}jauth-page{% endblock %}
+
+{% block content %}
+<section class="jauth" aria-labelledby="auth-title">
+  <div class="jwrap jauth-grid">
+    <div class="jauth-copy">
+      <p class="jkicker">Reader account</p>
+      <h1 id="auth-title">Sign in to publish and edit notes.</h1>
+      <p>Reading stays open to everyone, and an account lets you publish new notes and edit the ones you own.</p>
+      <ul class="jauth-points">
+        <li>Read every note without an account.</li>
+        <li>Publish a note under your username.</li>
+        <li>Edit your own notes. Another account's edit is refused.</li>
+      </ul>
+    </div>
+
+    <div class="jauth-card">
+      <h2>Welcome back</h2>
+      <p class="jauth-card__sub">Use the username and password for this blog.</p>
+      <form class="jform" method="post" action="{% url 'login' %}" novalidate>
+        {% csrf_token %}
+        <input type="hidden" name="next" value="{{ next }}">
+        {% if form.non_field_errors %}
+        <div class="jform-alert" role="alert">{{ form.non_field_errors }}</div>
+        {% endif %}
+
+        <div class="jfield {% if form.username.errors %}has-error{% endif %}">
+          <label for="{{ form.username.id_for_label }}">Username</label>
+          {{ form.username }}
+          {% for error in form.username.errors %}<p class="jerr">{{ error }}</p>{% endfor %}
+        </div>
+
+        <div class="jfield {% if form.password.errors %}has-error{% endif %}">
+          <label for="{{ form.password.id_for_label }}">Password</label>
+          {{ form.password }}
+          {% for error in form.password.errors %}<p class="jerr">{{ error }}</p>{% endfor %}
+        </div>
+
+        <button class="jbtn jbtn--full" type="submit">Sign in <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+      </form>
+      <p class="jauth-alt">No account yet? <a href="{% url 'signup' %}">Create one</a></p>
+      <p class="jauth-note">Passwords are stored as salted hashes. This site never shows a password back to you or to another reader.</p>
+    </div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,58 @@
+{% extends "blogs/base.html" %}
+{% block body_class %}jedit-page{% endblock %}
+
+{% block content %}
+<section class="jedit" aria-labelledby="edit-title">
+  <div class="jwrap jedit-grid">
+    <div>
+      <p class="jkicker">{% if editing %}Edit note{% else %}New note{% endif %}</p>
+      <h1 id="edit-title">{% if editing %}Edit your note{% else %}Write a new note{% endif %}</h1>
+      <p class="jlead">{% if editing %}The note keeps its original author and date, only {{ post.author_name }} can save changes to it, and every reader sees the update as soon as you save.{% else %}Publishing signs the note with your account, everyone can read it as soon as it goes live, and only you can edit it later.{% endif %}</p>
+
+      <form class="jform" method="post" novalidate>
+        {% csrf_token %}
+        {% if form.non_field_errors %}
+        <div class="jform-alert" role="alert">{{ form.non_field_errors }}</div>
+        {% endif %}
+
+        <div class="jfield {% if form.title.errors %}has-error{% endif %}">
+          <label for="{{ form.title.id_for_label }}">Title</label>
+          {{ form.title }}
+          {% for error in form.title.errors %}<p class="jerr">{{ error }}</p>{% endfor %}
+          <p class="jhint">Name the claim or the project so a reader knows what the note settles before opening it.</p>
+        </div>
+
+        <div class="jfield {% if form.text.errors %}has-error{% endif %}">
+          <label for="{{ form.text.id_for_label }}">Article text</label>
+          {{ form.text }}
+          {% for error in form.text.errors %}<p class="jerr">{{ error }}</p>{% endfor %}
+          <p class="jhint">Leave a blank line between paragraphs, and remember that the first one becomes the summary shown on the notes page. Maximum 100,000 characters.</p>
+        </div>
+
+        <div class="jform-actions">
+          <button class="jbtn" type="submit">{% if editing %}Save changes{% else %}Publish note{% endif %} <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+          <a class="jbtn jbtn--ghost" href="{% if editing %}{{ post.get_absolute_url }}{% else %}{% url 'post_list' %}{% endif %}">Cancel</a>
+        </div>
+      </form>
+    </div>
+
+    <aside class="jedit-guide" aria-labelledby="guide-title">
+      <h2 id="guide-title">Formatting</h2>
+      <ul>
+        <li><code>## Section heading</code><span>Starts a section and adds it to the contents list on the left.</span></li>
+        <li><code>&gt; Pull quote</code><span>Sets one sentence large inside the note for emphasis.</span></li>
+        <li><code>- List item</code><span>Starts a bulleted list.</span></li>
+        <li><code>**bold**</code><span>Marks a key number or a phrase the reader should keep.</span></li>
+        <li><code>`code`</code><span>Formats a function name, file path or tensor shape.</span></li>
+        <li><code>[label](https://…)</code><span>Adds a link that opens in a new browser tab.</span></li>
+      </ul>
+      <hr class="jedit-guide__rule">
+      <p class="jhint">Write plain text only; HTML is escaped, so pasted tags appear as ordinary text on the page.</p>
+      <div class="jedit-owner">
+        <span class="juser__avatar" aria-hidden="true">{{ user.username|first|upper }}</span>
+        <span>Signed in as <strong>{{ user.username }}</strong></span>
+      </div>
+    </aside>
+  </div>
+</section>
+{% endblock %}

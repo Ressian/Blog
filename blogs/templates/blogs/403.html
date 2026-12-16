@@ -1,0 +1,35 @@
+{% extends "blogs/base.html" %}
+{% block title %}Edit refused — Lin's World{% endblock %}
+{% block description %}This note belongs to another account.{% endblock %}
+{% block page_type %}software{% endblock %}
+{% block body_class %}jstate-page{% endblock %}
+
+{% block content %}
+<section class="jstate" aria-labelledby="state-title">
+  <div class="jwrap jstate-grid">
+    <div>
+      <p class="jkicker">403 · Edit refused</p>
+      <h1 id="state-title">This note belongs to another account.</h1>
+      {% if post %}
+      <p class="jlead">You are signed in as <strong>{{ request.user.username }}</strong>. Only <strong>{{ post.author_name }}</strong> can edit “{{ post.title }}”. The note stays public to read, and your own posts stay editable from the notes.</p>
+      <div class="jhero-actions">
+        <a class="jbtn" href="{{ post.get_absolute_url }}">Read the note <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="jbtn jbtn--ghost" href="{% url 'post_list' %}">Back to the notes</a>
+      </div>
+      {% else %}
+      <p class="jlead">You do not have permission to open this page. Reading the notes stays open to every visitor.</p>
+      <div class="jhero-actions">
+        <a class="jbtn" href="{% url 'post_list' %}">Open the notes</a>
+      </div>
+      {% endif %}
+    </div>
+    {% if post %}
+    <div class="jstate-card" aria-label="Access check">
+      <div class="jstate-row"><span>Note owner</span><strong>{{ post.owner.username }}</strong></div>
+      <div class="jstate-row"><span>Signed in as</span><strong>{{ request.user.username }}</strong></div>
+      <div class="jstate-row jstate-row--deny"><span>Edit request</span><strong>Refused before the form loads</strong></div>
+    </div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

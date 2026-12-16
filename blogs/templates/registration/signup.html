@@ -1,0 +1,54 @@
+{% extends "blogs/base.html" %}
+{% block body_class %}jauth-page{% endblock %}
+
+{% block content %}
+<section class="jauth" aria-labelledby="auth-title">
+  <div class="jwrap jauth-grid">
+    <div class="jauth-copy">
+      <p class="jkicker">New account</p>
+      <h1 id="auth-title">Create an account to publish notes.</h1>
+      <p>Every reader can open the notes without signing in. Create an account when you want to publish, then return to edit the notes you own.</p>
+      <ul class="jauth-points">
+        <li>Your username appears as the post owner.</li>
+        <li>Only the owner can edit a post.</li>
+        <li>Reading every other note stays open.</li>
+      </ul>
+    </div>
+
+    <div class="jauth-card">
+      <h2>Create account</h2>
+      <p class="jauth-card__sub">Pick a username and a password of at least 8 characters.</p>
+      <form class="jform" method="post" action="{% url 'signup' %}" novalidate>
+        {% csrf_token %}
+        {% if form.non_field_errors %}
+        <div class="jform-alert" role="alert">{{ form.non_field_errors }}</div>
+        {% endif %}
+
+        <div class="jfield {% if form.username.errors %}has-error{% endif %}">
+          <label for="{{ form.username.id_for_label }}">Username</label>
+          {{ form.username }}
+          {% for error in form.username.errors %}<p class="jerr">{{ error }}</p>{% endfor %}
+          {% if form.username.help_text %}<span class="helptext">{{ form.username.help_text }}</span>{% endif %}
+        </div>
+
+        <div class="jfield {% if form.password1.errors %}has-error{% endif %}">
+          <label for="{{ form.password1.id_for_label }}">Password</label>
+          {{ form.password1 }}
+          {% for error in form.password1.errors %}<p class="jerr">{{ error }}</p>{% endfor %}
+          {% if form.password1.help_text %}<span class="helptext">{{ form.password1.help_text }}</span>{% endif %}
+        </div>
+
+        <div class="jfield {% if form.password2.errors %}has-error{% endif %}">
+          <label for="{{ form.password2.id_for_label }}">Confirm password</label>
+          {{ form.password2 }}
+          {% for error in form.password2.errors %}<p class="jerr">{{ error }}</p>{% endfor %}
+          {% if form.password2.help_text %}<span class="helptext">{{ form.password2.help_text }}</span>{% endif %}
+        </div>
+
+        <button class="jbtn jbtn--full" type="submit">Create account <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+      </form>
+      <p class="jauth-alt">Already have an account? <a href="{% url 'login' %}">Sign in</a></p>
+    </div>
+  </div>
+</section>
+{% endblock %}

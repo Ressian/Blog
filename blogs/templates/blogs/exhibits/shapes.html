@@ -1,0 +1,35 @@
+<figure class="jex jex--shapes">
+  <div class="jex__head"><span>Exhibit 04 · forward pass</span><span>shape chain · batch B</span></div>
+  <ol class="jshapes">
+    <li>
+      <span class="jshapes__k">T1</span>
+      <div><h3><code>patchify</code></h3><p>7×7 grid of 32×32 patches, each flattened in C,H,W order</p></div>
+      <div class="jshapes__io"><code>[B,3,224,224]</code><span>→</span><code>[B,49,3072]</code></div>
+    </li>
+    <li>
+      <span class="jshapes__k">T2</span>
+      <div><h3><code>split_heads</code></h3><p>12 heads of 64 dimensions each</p></div>
+      <div class="jshapes__io"><code>[B,N,768]</code><span>→</span><code>[B,12,N,64]</code></div>
+    </li>
+    <li>
+      <span class="jshapes__k">T3</span>
+      <div><h3><code>attention</code></h3><p>Scaled dot product, softmax over keys, weighted V, merge heads</p></div>
+      <div class="jshapes__io"><code>swap last 2 axes</code></div>
+    </li>
+    <li>
+      <span class="jshapes__k">T4</span>
+      <div><h3><code>block</code></h3><p>Attention and MLP, residual add each, eps 1e-5, exact erf GELU</p></div>
+      <div class="jshapes__io"><code>[B,50,768]</code><span>→</span><code>[B,50,768]</code></div>
+    </li>
+    <li>
+      <span class="jshapes__k">T5</span>
+      <div><h3><code>embed</code></h3><p>Patch projection without bias, CLS token first, position embedding added</p></div>
+      <div class="jshapes__io"><code>[B,49,3072]</code><span>→</span><code>[B,50,768]</code></div>
+    </li>
+    <li>
+      <span class="jshapes__k">T6</span>
+      <div><h3><code>encode</code></h3><p>CLS row, post-norm, multiply by visual.proj [in,out], then normalise</p></div>
+      <div class="jshapes__io"><code>[B,768]</code><span>→</span><code>[B,512]</code></div>
+    </li>
+  </ol>
+</figure>

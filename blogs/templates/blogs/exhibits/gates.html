@@ -1,0 +1,29 @@
+<figure class="jex jex--gates">
+  <div class="jex__head"><span>Exhibit 02 · photo to score</span><span>four stages · Windows x64 · CPU</span></div>
+  <ol class="jgates">
+    <li>
+      <span class="jgates__n">01</span>
+      <h3>Detect and gate</h3>
+      <p>Find the largest face, read 468 landmarks, and check yaw, pitch, face size, blur and smoothing before scoring.</p>
+      <span class="jgates__out">Refuse or lower confidence</span>
+    </li>
+    <li>
+      <span class="jgates__n">02</span>
+      <h3>Measure geometry</h3>
+      <p>Derive face ratios, symmetry, eye fissure width, nose width, mouth width and brow-to-eye distance.</p>
+      <span class="jgates__out">14 features from landmarks</span>
+    </li>
+    <li>
+      <span class="jgates__n">03</span>
+      <h3>Fuse crop and numbers</h3>
+      <p>ResNet18 reads the aligned 224×224 crop. An MLP encodes the 14 features, and one head predicts the score.</p>
+      <span class="jgates__out">ResNet18 + features MLP</span>
+    </li>
+    <li>
+      <span class="jgates__n">04</span>
+      <h3>Calibrate the output</h3>
+      <p>Horizontal-flip TTA and the quality gates adjust the score and the confidence shown beside it.</p>
+      <span class="jgates__out">Raw score · calibrated score · confidence</span>
+    </li>
+  </ol>
+</figure>

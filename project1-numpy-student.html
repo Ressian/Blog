@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>project1-numpy-student — Lin's World</title>
+<meta name="description" content="OpenCLIP's ViT-B-32 image tower rebuilt in pure NumPy: 49 patches, 12 transformer blocks and a 512-d projection, checked stage by stage against PyTorch.">
+<meta name="page-type" content="software">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="project.css">
+<link rel="stylesheet" href="assets/flow.css">
+<script src="assets/flow.js" defer></script>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a href="index.html" class="logo" aria-label="self blog home"><i class="logo-mark"></i><b>self</b><span>blog</span></a>
+    <nav aria-label="Site"><ul class="top-nav">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="index.html#writing">Projects</a></li>
+      <li><a href="/journal/">Notes</a></li>
+      <li><a href="index.html#about">About</a></li>
+      <li><a href="index.html#contact">Contact me</a></li>
+    </ul></nav>
+  </div>
+</header>
+
+<main>
+  <!-- SCREEN 1: project intro -->
+  <section class="phero" id="top" aria-labelledby="p-title">
+    <div class="phero__bg" aria-hidden="true"></div>
+    <div class="wrap phero__grid">
+      <div>
+        <p class="tag">Project 02 · Supporting</p>
+        <h1 id="p-title">OpenCLIP's vision tower, rebuilt in NumPy</h1>
+        <p class="lead">A pure NumPy forward pass for the image encoder of OpenCLIP ViT-B-32. One 224×224 image goes in, one 512-d unit vector comes out, and each stage is checked against the PyTorch reference.</p>
+        <div class="actions">
+          <a class="btn" href="https://github.com/Ressian/project1-numpy-student" target="_blank" rel="noopener noreferrer">Open on GitHub <svg class="arr-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+          <a class="btn btn--ghost" href="index.html#writing">All projects</a>
+        </div>
+        <dl class="specs">
+          <div><dt>Stack</dt><dd>NumPy · Pillow · imageio</dd></div>
+          <div><dt>Role</dt><dd>image_encoder.py</dd></div>
+          <div><dt>Output</dt><dd>[B, 512] unit vectors</dd></div>
+        </dl>
+      </div>
+      <figure class="figure">
+        <div class="stage">
+          <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Diagram: an image split into patches, passed through a stack of Transformer blocks, then projected to one vector">
+            <defs>
+              <linearGradient id="np-bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#161412"/><stop offset="1" stop-color="#060606"/></linearGradient>
+              <pattern id="np-grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#fff" stroke-opacity=".04"/></pattern>
+              <pattern id="np-patches" width="13" height="13" patternUnits="userSpaceOnUse"><rect width="10" height="10" rx="1.5" fill="#f5f2ed" fill-opacity=".08" stroke="#f5f2ed" stroke-opacity=".4" stroke-width=".7"/></pattern>
+            </defs>
+            <rect width="400" height="300" fill="url(#np-bg)"/>
+            <rect width="400" height="300" fill="url(#np-grid)"/>
+            <g transform="translate(36 108)" fill="none" stroke="#f5f2ed" stroke-opacity=".65" stroke-width="1.2"><rect width="56" height="56" rx="4"/><path d="M19 0v56M38 0v56M0 19h56M0 38h56" stroke-opacity=".22"/><rect x="1" y="1" width="17" height="17" fill="#f5f2ed" fill-opacity=".55" stroke="none"/><rect x="20" y="20" width="17" height="17" fill="#f5f2ed" fill-opacity=".2" stroke="none"/><rect x="39" y="39" width="16" height="16" fill="#f5f2ed" fill-opacity=".38" stroke="none"/></g>
+            <g fill="none" stroke="#f5f2ed" stroke-opacity=".4" stroke-width="1.2"><path d="M104 136h22M120 130l6 6-6 6"/></g>
+            <rect x="138" y="92" width="88" height="88" fill="url(#np-patches)"/>
+            <g fill="#f5f2ed"><rect x="139.5" y="93.5" width="10" height="10" rx="1.5"/><rect x="178.5" y="119.5" width="10" height="10" rx="1.5" opacity=".8"/><rect x="152.5" y="158.5" width="10" height="10" rx="1.5" opacity=".6"/></g>
+            <g fill="none" stroke="#f5f2ed" stroke-opacity=".4" stroke-width="1.2"><path d="M236 136h22M252 130l6 6-6 6"/></g>
+            <g transform="translate(262 92)" fill="none" stroke="#f5f2ed" stroke-width="1.2"><rect x="14" y="8" width="34" height="86" rx="5" stroke-opacity=".2" fill="#f5f2ed" fill-opacity=".03"/><rect x="7" y="4" width="34" height="86" rx="5" stroke-opacity=".4" fill="#f5f2ed" fill-opacity=".04"/><rect x="0" y="0" width="34" height="86" rx="5" stroke-opacity=".85" fill="#f5f2ed" fill-opacity=".06"/><path d="M9 24h16M9 38h16M9 52h16M9 66h10" stroke-opacity=".5"/></g>
+            <g fill="none" stroke="#f5f2ed" stroke-opacity=".4" stroke-width="1.2"><path d="M322 136h20M336 130l6 6-6 6"/></g>
+            <g fill="#f5f2ed"><rect x="350" y="88" width="24" height="6" rx="3" opacity=".9"/><rect x="350" y="100" width="14" height="6" rx="3" opacity=".55"/><rect x="350" y="112" width="28" height="6" rx="3" opacity=".8"/><rect x="350" y="124" width="10" height="6" rx="3" opacity=".45"/><rect x="350" y="136" width="20" height="6" rx="3" opacity=".7"/><rect x="350" y="148" width="26" height="6" rx="3" opacity=".85"/><rect x="350" y="160" width="12" height="6" rx="3" opacity=".5"/><rect x="350" y="172" width="18" height="6" rx="3" opacity=".65"/></g>
+          </svg>
+        </div>
+        <figcaption><span>Fig. 02</span><span>7×7 patches, 12 blocks, one 512-d vector drawn for the project cover</span></figcaption>
+      </figure>
+    </div>
+    <div class="wrap pager">
+      <span>Project 02 / 03</span>
+      <a href="project2.html">Next: Iris decision boundaries, replayed <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+  </section>
+
+  <!-- SCREEN 2: the forward pass -->
+  <section class="sec" id="forward" aria-labelledby="fwd-h">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="fwd-h">One image in, one vector out</h2>
+        <p>The six TODO functions in image_encoder.py move one tensor shape through the tower. Every step is array math, with no PyTorch, no OpenCLIP and no network at runtime.</p>
+      </div>
+      <ol class="rows">
+        <li><span class="n">T1</span><h3><code class="mono">patchify</code></h3><p>Cut [B,3,224,224] into a 7×7 grid of 32×32 patches, each flattened in C,H,W order: [B,49,3072].</p></li>
+        <li><span class="n">T2</span><h3><code class="mono">split_heads</code></h3><p>Reshape [B,N,768] into 12 heads of 64 dims: [B,12,N,64].</p></li>
+        <li><span class="n">T3</span><h3><code class="mono">attention</code></h3><p>Scaled dot-product scores, softmax over keys, weighted V, heads merged, output projection. k is [B,12,N,64]; only the last two axes get swapped.</p></li>
+        <li><span class="n">T4</span><h3><code class="mono">block</code></h3><p>Attention and the MLP, each followed by a residual add. No LayerScale; norms use eps 1e-5 and the exact erf GELU in float32.</p></li>
+        <li><span class="n">T5</span><h3><code class="mono">embed</code></h3><p>Patch projection with no bias, CLS token placed first, position embedding added: [B,49,3072] to [B,50,768].</p></li>
+        <li><span class="n">T6</span><h3><code class="mono">encode</code></h3><p>Read the CLS row, apply post-norm, multiply by visual.proj (kept [in,out], not transposed), then normalise: [B,512].</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- SCREEN 3: verification -->
+  <section class="sec sec--alt" id="check" aria-labelledby="chk-h">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="chk-h">Checked stage by stage</h2>
+        <p>Each intermediate tensor has a reference copy in assets/reference_outputs.npz, so a wrong transpose or a missing residual shows up at its own stage.</p>
+      </div>
+      <dl class="stats">
+        <div><dt>Transformer blocks between the patch embedding layer and the CLS readout</dt><dd>12</dd></div>
+        <div><dt>patches cut from each 224×224 image, embedded to 3,072 values apiece</dt><dd>49</dd></div>
+        <div><dt>tensors in image_encoder.npz loaded into the NumPy encoder at start</dt><dd>152</dd></div>
+        <div><dt>dimensions in the unit vector returned for every input image</dt><dd>512</dd></div>
+      </dl>
+      <div class="duo">
+        <div class="note">
+          <strong>Pillow versions can trip the first check</strong>
+          <p>Reference outputs were generated with a particular Pillow build, and bicubic resize differs slightly between Pillow versions. check.py can therefore fail at preprocess before the encoder runs. Encoder outputs were confirmed in a second environment: patches, input tokens, block 0, last tokens and the final output pass within 2e-4, and the output within 2e-5.</p>
+        </div>
+        <div class="panel">
+          <h3>Check it outside check.py</h3>
+          <pre class="cmd" aria-label="Python snippet that compares each stage against the saved references"><span class="c"># after imports, with weights loaded</span>
+<span class="p">&gt;&gt;&gt;</span> enc = ImageEncoder(load_weights())
+<span class="p">&gt;&gt;&gt;</span> ref = np.load('assets/reference_outputs.npz')
+<span class="p">&gt;&gt;&gt;</span> chk('patches', enc.patchify(imgs[:2]),
+...     ref['patches'][:2], 2e-4)
+<span class="p">&gt;&gt;&gt;</span> chk('last_tokens', enc.encode_tokens(imgs[:2]),
+...     ref['last_tokens'][:2], 2e-4)
+<span class="p">&gt;&gt;&gt;</span> chk('output', enc(imgs), ref['output_tokens'], 2e-5)</pre>
+          <p style="margin-top:10px">The same checks ran in a second environment: patches, input tokens, block 0, last tokens and the final output all pass.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SCREEN 4: repository closer -->
+  <section class="repo" id="repo" aria-labelledby="repo-h">
+    <div class="wrap">
+      <div class="repo-grid">
+        <div>
+          <h2 id="repo-h">The submission</h2>
+          <p class="lead">image_encoder.py carries the six TODO functions with Chinese comments. helpers.py, runtime.py, check.py and the report are course-provided; the repository keeps the finished submission and figures.</p>
+          <pre class="cmd" style="margin-top:var(--s-8)" aria-label="Shape chain through the encoder"><span class="c"># shape chain</span>
+[B,3,224,224] → patchify → [B,49,3072] → embed → [B,50,768]
+→ 12 blocks → [B,50,768] → CLS → [B,768] → post_norm + proj → [B,512] → unit</pre>
+        </div>
+        <div class="repo__side">
+          <div class="repo-card">
+            <span class="k">GitHub repository</span>
+            <span class="path">github.com/Ressian/project1-numpy-student</span>
+            <ul>
+              <li>image_encoder.py: patchify, split_heads, attention, block, embed, encode</li>
+              <li>helpers.py supplies LayerNorm, exact GELU, attention scores and unit vectors</li>
+              <li>report/main.tex holds the written experiment and figures</li>
+              <li>weights/image_encoder.npz and reference_outputs.npz stay out of git as course binaries</li>
+            </ul>
+            <a class="btn" href="https://github.com/Ressian/project1-numpy-student" target="_blank" rel="noopener noreferrer">Open on GitHub <svg class="arr-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+          </div>
+        </div>
+      </div>
+      <footer class="foot">
+        <div class="foot__brand"><i class="logo-mark" aria-hidden="true"></i><b>self</b><span>blog</span></div>
+        <nav class="foot__nav" aria-label="Footer">
+          <a href="index.html">Home</a>
+          <a href="index.html#writing">Projects</a>
+          <a href="/journal/">Notes</a>
+          <a href="index.html#about">About</a>
+          <a href="index.html#contact">Contact</a>
+          <a href="https://github.com/Ressian" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </nav>
+        <span>self blog · 2026</span>
+      </footer>
+    </div>
+  </section>
+</main>
+
+</body>
+</html>

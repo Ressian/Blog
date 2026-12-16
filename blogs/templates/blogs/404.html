@@ -1,0 +1,21 @@
+{% extends "blogs/base.html" %}
+{% block title %}Page not found — Lin's World{% endblock %}
+{% block description %}That page does not exist.{% endblock %}
+{% block body_class %}jstate-page{% endblock %}
+
+{% block content %}
+<section class="jstate" aria-labelledby="state-title">
+  <div class="jwrap jstate-grid">
+    <div>
+      <p class="jkicker">404 · Missing page</p>
+      <h1 id="state-title">That page is not in the notes.</h1>
+      <p class="jlead">The address may have changed, or it belongs to an old draft. Every published note is listed on the notes page, and reading stays open to everyone.</p>
+      <div class="jhero-actions">
+        <a class="jbtn" href="{% url 'post_list' %}">Open the notes <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="jbtn jbtn--ghost" href="/">Back to the homepage</a>
+      </div>
+    </div>
+    <p class="jstate-code" aria-hidden="true">404</p>
+  </div>
+</section>
+{% endblock %}

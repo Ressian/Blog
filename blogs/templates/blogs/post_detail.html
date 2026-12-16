@@ -1,0 +1,88 @@
+{% extends "blogs/base.html" %}
+{% block body_class %}jarticle-page{% endblock %}
+{% block og_type %}article{% endblock %}
+
+{% block content %}
+<article class="jarticle">
+  <header class="jart-hero">
+    <div class="jwrap">
+      <div class="jart-top">
+        <a class="jback" href="{% url 'post_list' %}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Notes</a>
+        <span class="jart-top__meta"><time datetime="{{ post.date_added|date:'Y-m-d' }}">{{ post.date_added|date:"F j, Y" }}</time> · {{ post.read_minutes }} min read</span>
+        {% if can_edit %}
+        <a class="jbtn jbtn--ghost jbtn--sm" href="{% url 'post_edit' post.pk %}">Edit this post</a>
+        {% endif %}
+      </div>
+      <div class="jart-grid">
+        <div class="jart-title">
+          <p class="jart-tags"><span class="jtag">{{ post.topic }}</span></p>
+          <h1>{{ post.title }}</h1>
+          <p class="jart-deck">{{ post.intro }}</p>
+          <div class="jart-byline">
+            <span class="jmonogram" aria-hidden="true">{{ post.author_name|slice:":1"|upper }}</span>
+            <div>
+              <strong>{{ post.author_name }}</strong>
+              <span>Author · published {{ post.date_added|date:"M j, Y" }}</span>
+            </div>
+          </div>
+        </div>
+        <div class="jart-hero-art">
+          {% if hero_html %}
+            <div class="jart-visual jart-visual--{{ post.hero_key }}">{{ hero_html }}</div>
+          {% else %}
+          <div class="jart-visual jart-visual--plate" role="img" aria-label="Typographic cover for this note">
+            <span class="jplate__tag">Field note</span>
+            <span class="jplate__big">Note<br>{{ post.date_added|date:"Y" }}</span>
+            <span class="jplate__foot">{{ post.topic }} · {{ post.read_minutes }} min read</span>
+          </div>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="jwrap jart-layout">
+    <aside class="jtoc" aria-label="Contents">
+      {% if toc %}
+      <p class="jkicker">In this note</p>
+      <ol>
+        {% for item in toc %}<li><a href="#{{ item.id }}">{{ item.title }}</a></li>{% endfor %}
+      </ol>
+      {% endif %}
+      <a class="jtoc__back" href="#main">Back to top ↑</a>
+    </aside>
+    <div class="jart-body">
+      {{ body_html }}
+      {% if can_edit %}
+      <p class="jart-editline"><a href="{% url 'post_edit' post.pk %}">Edit this post</a> <span>· visible only to {{ post.author_name }}</span></p>
+      {% endif %}
+    </div>
+  </div>
+
+  <footer class="jart-end">
+    <div class="jwrap">
+      <nav class="jnext" aria-label="More notes">
+        {% if next_post %}
+        <a class="jnext__card" href="{{ next_post.get_absolute_url }}">
+          <span class="jkicker">Next note</span>
+          <h2>{{ next_post.title }}</h2>
+          <span class="jmeta">{{ next_post.date_added|date:"M j, Y" }} · {{ next_post.read_minutes }} min read</span>
+          <span class="jnext__more">Read the note <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </a>
+        {% else %}
+        <a class="jnext__card" href="{% url 'post_list' %}">
+          <span class="jkicker">The archive</span>
+          <h2>All notes, newest first</h2>
+          <span class="jnext__more">Back to the notes <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </a>
+        {% endif %}
+        <a class="jnext__card jnext__card--back" href="{% url 'post_list' %}">
+          <span class="jkicker">Notes</span>
+          <h2>More field notes on building with AI</h2>
+          <span class="jnext__more">Back to all notes <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </a>
+      </nav>
+    </div>
+  </footer>
+</article>
+{% endblock %}

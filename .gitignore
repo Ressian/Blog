@@ -1,0 +1,16 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Local database and OS files
+db.sqlite3
+db.sqlite3-journal
+.DS_Store
+Thumbs.db
+
+# Local verification artifacts (not part of the submission)
+.taste-skill/
+/shots/
+report/_preview/

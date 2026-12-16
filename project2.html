@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>project2 — Lin's World</title>
+<meta name="description" content="Matplotlib studies of a fitted Iris classifier: decision regions, per-class probabilities, a 3D decision plane, and a 300-epoch replay of the boundary.">
+<meta name="page-type" content="software">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="project.css">
+<link rel="stylesheet" href="assets/flow.css">
+<script src="assets/flow.js" defer></script>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a href="index.html" class="logo" aria-label="self blog home"><i class="logo-mark"></i><b>self</b><span>blog</span></a>
+    <nav aria-label="Site"><ul class="top-nav">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="index.html#writing">Projects</a></li>
+      <li><a href="/journal/">Notes</a></li>
+      <li><a href="index.html#about">About</a></li>
+      <li><a href="index.html#contact">Contact me</a></li>
+    </ul></nav>
+  </div>
+</header>
+
+<main>
+  <!-- SCREEN 1: project intro -->
+  <section class="phero" id="top" aria-labelledby="p-title">
+    <div class="phero__bg" aria-hidden="true"></div>
+    <div class="wrap phero__grid">
+      <div>
+        <p class="tag">Project 03 · Supporting</p>
+        <h1 id="p-title">Iris decision boundaries, replayed</h1>
+        <p class="lead">Matplotlib studies of a fitted classifier on the Iris dataset: where it draws the boundary, how sure each class is, and how both change while the weights train.</p>
+        <div class="actions">
+          <a class="btn" href="https://github.com/Ressian/project2" target="_blank" rel="noopener noreferrer">Open on GitHub <svg class="arr-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+          <a class="btn btn--ghost" href="index.html#writing">All projects</a>
+        </div>
+        <dl class="specs">
+          <div><dt>Stack</dt><dd>Matplotlib · scikit-learn</dd></div>
+          <div><dt>Role</dt><dd>tasks.py, TODO A to D</dd></div>
+          <div><dt>Output</dt><dd>6 figures, 1 GIF</dd></div>
+        </dl>
+      </div>
+      <figure class="figure">
+        <div class="stage">
+          <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Stylised iris scatter plot with three shaded decision regions and a dashed boundary">
+            <defs>
+              <linearGradient id="ir-bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#15130f"/><stop offset="1" stop-color="#050505"/></linearGradient>
+              <pattern id="ir-grid" width="30" height="30" patternUnits="userSpaceOnUse"><path d="M30 0H0V30" fill="none" stroke="#fff" stroke-opacity=".035"/></pattern>
+              <clipPath id="ir-clip"><rect x="58" y="44" width="298" height="202"/></clipPath>
+            </defs>
+            <rect width="400" height="300" fill="url(#ir-bg)"/>
+            <rect width="400" height="300" fill="url(#ir-grid)"/>
+            <path d="M58 246L58 170Q150 208 250 246Z" fill="#f5f2ed" fill-opacity=".19"/>
+            <path d="M58 92Q200 148 356 196V246H250Q150 208 58 170Z" fill="#f5f2ed" fill-opacity=".09"/>
+            <path d="M58 44H356V196Q200 148 58 92Z" fill="#f5f2ed" fill-opacity=".14"/>
+            <g fill="none" stroke="#f5f2ed" stroke-width="1.3"><path d="M58 170Q150 208 250 246" stroke-opacity=".55"/><path d="M58 92Q200 148 356 196" stroke-opacity=".55" stroke-dasharray="5 4"/></g>
+            <g fill="none" stroke="#f5f2ed" stroke-opacity=".25" stroke-width="1"><path d="M58 44V246H356"/><path d="M58 226h-4M58 186h-4M58 146h-4M58 106h-4M58 66h-4M98 246v4M118 246v4M158 246v4M178 246v4M218 246v4M238 246v4M278 246v4M298 246v4M338 246v4"/></g>
+            <g clip-path="url(#ir-clip)">
+              <g fill="#f5f2ed"><circle cx="88" cy="216" r="2.6"/><circle cx="96" cy="210" r="2.6"/><circle cx="106" cy="220" r="2.6"/><circle cx="112" cy="214" r="2.6"/><circle cx="84" cy="226" r="2.6"/><circle cx="120" cy="224" r="2.6"/><circle cx="100" cy="228" r="2.6"/><circle cx="92" cy="204" r="2.6"/><circle cx="126" cy="216" r="2.6"/><circle cx="110" cy="232" r="2.6"/><circle cx="78" cy="218" r="2.6"/><circle cx="98" cy="236" r="2.6"/><circle cx="90" cy="222" r="2.6"/></g>
+              <g fill="#0d0c0b" stroke="#f5f2ed" stroke-width="1.4"><circle cx="160" cy="190" r="3.2"/><circle cx="172" cy="182" r="3.2"/><circle cx="184" cy="176" r="3.2"/><circle cx="196" cy="184" r="3.2"/><circle cx="208" cy="174" r="3.2"/><circle cx="220" cy="180" r="3.2"/><circle cx="232" cy="170" r="3.2"/><circle cx="244" cy="178" r="3.2"/><circle cx="202" cy="164" r="3.2"/><circle cx="168" cy="168" r="3.2"/><circle cx="190" cy="196" r="3.2"/><circle cx="216" cy="190" r="3.2"/><circle cx="228" cy="186" r="3.2"/><circle cx="240" cy="168" r="3.2"/><circle cx="178" cy="160" r="3.2"/><circle cx="206" cy="196" r="3.2"/><circle cx="152" cy="180" r="3.2"/><circle cx="252" cy="182" r="3.2"/></g>
+              <g fill="#f5f2ed" fill-opacity=".8"><circle cx="252" cy="130" r="2.8"/><circle cx="264" cy="120" r="2.8"/><circle cx="276" cy="112" r="2.8"/><circle cx="288" cy="104" r="2.8"/><circle cx="300" cy="116" r="2.8"/><circle cx="312" cy="100" r="2.8"/><circle cx="324" cy="112" r="2.8"/><circle cx="336" cy="98" r="2.8"/><circle cx="268" cy="96" r="2.8"/><circle cx="284" cy="128" r="2.8"/><circle cx="302" cy="88" r="2.8"/><circle cx="318" cy="132" r="2.8"/><circle cx="330" cy="118" r="2.8"/><circle cx="256" cy="110" r="2.8"/><circle cx="296" cy="132" r="2.8"/><circle cx="342" cy="106" r="2.8"/><circle cx="276" cy="142" r="2.8"/><circle cx="310" cy="146" r="2.8"/></g>
+            </g>
+          </svg>
+        </div>
+        <figcaption><span>Fig. 03</span><span>Two petal measurements, three classes and the boundary between them</span></figcaption>
+      </figure>
+    </div>
+    <div class="wrap pager">
+      <span>Project 03 / 03</span>
+      <a href="index.html#writing">Back to all projects <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+  </section>
+
+  <!-- SCREEN 2: four studies -->
+  <section class="sec" id="studies" aria-labelledby="st-h">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="st-h">Four studies on one classifier</h2>
+        <p>Iris has 150 flowers in three classes. Each function in tasks.py draws one part of what the fitted model predicts over a grid of made-up petal sizes.</p>
+      </div>
+      <div class="cards">
+        <article class="card">
+          <div class="card__media">
+            <svg viewBox="0 0 200 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+              <defs>
+                <linearGradient id="ca-bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#171512"/><stop offset="1" stop-color="#070707"/></linearGradient>
+                <clipPath id="ca-clip"><rect x="20" y="22" width="160" height="108"/></clipPath>
+              </defs>
+              <rect width="200" height="150" fill="url(#ca-bg)"/>
+              <g clip-path="url(#ca-clip)">
+                <path d="M20 130 L20 106 Q52 84 82 98 Q106 112 118 130 Z" fill="#f5f2ed" fill-opacity=".22"/>
+                <path d="M20 22 H180 V66 Q120 78 20 52 Z" fill="#f5f2ed" fill-opacity=".12"/>
+                <path d="M20 52 Q120 78 180 66 V130 H118 Q106 112 82 98 Q52 84 20 106 Z" fill="#f5f2ed" fill-opacity=".05"/>
+                <g fill="none" stroke="#f5f2ed" stroke-width="1.2"><path d="M20 52 Q120 78 180 66" stroke-opacity=".6"/><path d="M20 106 Q52 84 82 98 Q106 112 118 130" stroke-opacity=".6" stroke-dasharray="4 3"/></g>
+                <g fill="#f5f2ed"><circle cx="40" cy="114" r="2.2"/><circle cx="48" cy="108" r="2.2"/><circle cx="56" cy="116" r="2.2"/><circle cx="62" cy="110" r="2.2"/><circle cx="70" cy="120" r="2.2"/><circle cx="50" cy="122" r="2.2"/></g>
+                <g fill="#0d0c0b" stroke="#f5f2ed" stroke-width="1.2"><circle cx="92" cy="86" r="2.6"/><circle cx="104" cy="82" r="2.6"/><circle cx="116" cy="88" r="2.6"/><circle cx="128" cy="80" r="2.6"/><circle cx="140" cy="86" r="2.6"/><circle cx="110" cy="72" r="2.6"/></g>
+                <g fill="#f5f2ed" fill-opacity=".85"><circle cx="132" cy="48" r="2.4"/><circle cx="144" cy="42" r="2.4"/><circle cx="156" cy="50" r="2.4"/><circle cx="166" cy="40" r="2.4"/><circle cx="148" cy="56" r="2.4"/></g>
+              </g>
+              <g fill="none" stroke="#f5f2ed" stroke-opacity=".3" stroke-width="1"><path d="M20 22V130H180"/><path d="M20 49h-3M20 76h-3M20 103h-3M66 130v3M112 130v3M158 130v3"/></g>
+            </svg>
+          </div>
+          <div class="card__body">
+            <span class="k">Task A</span>
+            <h3>Decision regions</h3>
+            <p>Half-integer contour levels fill each class: logistic draws curves, the forest steps, real flowers sit on top.</p>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card__media">
+            <svg viewBox="0 0 200 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+              <defs>
+                <radialGradient id="cb-1" cx="22%" cy="82%" r="95%"><stop offset="0" stop-color="#f5f2ed" stop-opacity=".62"/><stop offset="1" stop-color="#f5f2ed" stop-opacity="0"/></radialGradient>
+                <linearGradient id="cb-2" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#f5f2ed" stop-opacity="0"/><stop offset=".5" stop-color="#f5f2ed" stop-opacity=".48"/><stop offset="1" stop-color="#f5f2ed" stop-opacity="0"/></linearGradient>
+                <radialGradient id="cb-3" cx="78%" cy="18%" r="95%"><stop offset="0" stop-color="#f5f2ed" stop-opacity=".58"/><stop offset="1" stop-color="#f5f2ed" stop-opacity="0"/></radialGradient>
+                <linearGradient id="cb-bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#171512"/><stop offset="1" stop-color="#070707"/></linearGradient>
+              </defs>
+              <rect width="200" height="150" fill="url(#cb-bg)"/>
+              <g stroke="#f5f2ed" stroke-opacity=".28" stroke-width="1">
+                <rect x="18" y="30" width="46" height="90" rx="2" fill="#f5f2ed" fill-opacity=".05"/>
+                <rect x="77" y="30" width="46" height="90" rx="2" fill="#f5f2ed" fill-opacity=".05"/>
+                <rect x="136" y="30" width="46" height="90" rx="2" fill="#f5f2ed" fill-opacity=".05"/>
+              </g>
+              <rect x="18" y="30" width="46" height="90" rx="2" fill="url(#cb-1)"/>
+              <rect x="77" y="30" width="46" height="90" rx="2" fill="url(#cb-2)"/>
+              <rect x="136" y="30" width="46" height="90" rx="2" fill="url(#cb-3)"/>
+              <g fill="#a8a29b" font-size="9" text-anchor="middle"><text x="41" y="137">setosa</text><text x="100" y="137">versicolor</text><text x="159" y="137">virginica</text></g>
+            </svg>
+          </div>
+          <div class="card__body">
+            <span class="k">Task B</span>
+            <h3>Class probabilities</h3>
+            <p>One panel per class, all locked to a 0–1 colour scale so the three panels compare directly.</p>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card__media">
+            <svg viewBox="0 0 200 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+              <defs>
+                <linearGradient id="cc-bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#171512"/><stop offset="1" stop-color="#070707"/></linearGradient>
+                <linearGradient id="cc-plane" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f5f2ed" stop-opacity=".2"/><stop offset="1" stop-color="#f5f2ed" stop-opacity=".04"/></linearGradient>
+              </defs>
+              <rect width="200" height="150" fill="url(#cc-bg)"/>
+              <g fill="none" stroke="#f5f2ed" stroke-width="1.1">
+                <path d="M42 118 L172 128" stroke-opacity=".35"/>
+                <path d="M42 118 L104 140" stroke-opacity=".35"/>
+                <path d="M42 118 V28" stroke-opacity=".35"/>
+                <path d="M56 76 L150 48 L176 88 L82 116 Z" fill="url(#cc-plane)" stroke-opacity=".7"/>
+              </g>
+              <g fill="#f5f2ed"><circle cx="82" cy="60" r="2.4"/><circle cx="96" cy="52" r="2.4"/><circle cx="110" cy="46" r="2.4"/><circle cx="122" cy="58" r="2.4"/><circle cx="134" cy="50" r="2.4"/></g>
+              <g fill="#0d0c0b" stroke="#f5f2ed" stroke-width="1.3"><circle cx="86" cy="102" r="3"/><circle cx="102" cy="110" r="3"/><circle cx="118" cy="98" r="3"/><circle cx="134" cy="108" r="3"/><circle cx="148" cy="96" r="3"/><circle cx="112" cy="122" r="3"/></g>
+            </svg>
+          </div>
+          <div class="card__body">
+            <span class="k">Task C</span>
+            <h3>3D decision plane</h3>
+            <p>The boundary w·x + b = 0 solved for one feature and drawn as the P = 0.5 plane with both classes.</p>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card__media">
+            <svg viewBox="0 0 200 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+              <defs>
+                <linearGradient id="cd-bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#171512"/><stop offset="1" stop-color="#070707"/></linearGradient>
+                <linearGradient id="cd-fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f5f2ed" stop-opacity=".13"/><stop offset="1" stop-color="#f5f2ed" stop-opacity=".03"/></linearGradient>
+              </defs>
+              <rect width="200" height="150" fill="url(#cd-bg)"/>
+              <g stroke="#f5f2ed" stroke-opacity=".26" stroke-width="1" fill="url(#cd-fill)">
+                <rect x="14" y="26" width="50" height="88" rx="2"/>
+                <rect x="75" y="26" width="50" height="88" rx="2"/>
+                <rect x="136" y="26" width="50" height="88" rx="2"/>
+              </g>
+              <g fill="none" stroke="#f5f2ed" stroke-width="1.6" stroke-linecap="round">
+                <path d="M14 92 L64 62" stroke-opacity=".8" stroke-dasharray="3 3"/>
+                <path d="M75 96 L125 48" stroke-opacity=".85"/>
+                <path d="M136 102 L186 40"/>
+              </g>
+              <g fill="#f5f2ed"><circle cx="24" cy="44" r="1.8"/><circle cx="34" cy="52" r="1.8"/><circle cx="46" cy="48" r="1.8"/><circle cx="85" cy="42" r="1.8"/><circle cx="96" cy="50" r="1.8"/><circle cx="108" cy="44" r="1.8"/><circle cx="146" cy="40" r="1.8"/><circle cx="158" cy="48" r="1.8"/><circle cx="170" cy="42" r="1.8"/></g>
+              <g fill="#0d0c0b" stroke="#f5f2ed" stroke-width="1.1"><circle cx="28" cy="104" r="2"/><circle cx="46" cy="98" r="2"/><circle cx="88" cy="104" r="2"/><circle cx="108" cy="98" r="2"/><circle cx="148" cy="104" r="2"/><circle cx="170" cy="96" r="2"/></g>
+              <g fill="#a8a29b" font-size="9" text-anchor="middle"><text x="39" y="130">0</text><text x="100" y="130">150</text><text x="161" y="130">300</text></g>
+            </svg>
+          </div>
+          <div class="card__body">
+            <span class="k">Task D · Replay</span>
+            <h3>Learning replay</h3>
+            <p>301 saved weight states redrawn as frames; between frames only the parameters change.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- SCREEN 3: replay numbers -->
+  <section class="sec sec--alt" id="replay" aria-labelledby="rp-h">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="rp-h">The boundary while it trains</h2>
+        <p>Learning Replay was the optional Task 4 extension. Three-way plotting was skipped because Task 3 already stacks a plane and probability probes.</p>
+      </div>
+      <dl class="stats">
+        <div><dt>reported training accuracy at epoch 300, up from 26.7% at epoch 0</dt><dd>91.1%</dd></div>
+        <div><dt>accuracy at epoch 15, the midpoint marked in the replay sheet</dt><dd>68.9%</dd></div>
+        <div><dt>epochs stored as weight and bias snapshots in learning_states.npz</dt><dd>300</dd></div>
+        <div><dt>probe points on a 160×120 mesh, classified at every frame</dt><dd>19,200</dd></div>
+      </dl>
+      <div class="duo">
+        <div class="note">
+          <strong>The replay needs the training scaler</strong>
+          <p>Saved weights were fitted on standardised features, so draw_frame transforms the 19,200-point probe grid with the training scaler and folds argmax(grid @ w + b) back into a 120×160 image. Nothing else changes between frames, so any movement in the boundary comes from the parameters alone. PillowWriter encodes 61 frames at 12 fps, about 4.9 seconds.</p>
+        </div>
+        <div class="panel">
+          <h3>Run it</h3>
+          <pre class="cmd" aria-label="Commands to run the plotting pipeline"><span class="p">$</span> python -m pip install -r requirements.txt
+<span class="p">$</span> python main.py            <span class="c"># skeleton: 6 calls open</span>
+<span class="p">$</span> python main.py --completed  <span class="c"># full run, exit 0</span>
+<span class="c"># 6 figures -> outputs/, replay -> task4_replay.gif</span></pre>
+          <p style="margin-top:10px">Task 1 runs twice, once for logistic regression and once for the random forest, which is why four functions produce six figures.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SCREEN 4: repository closer -->
+  <section class="repo" id="repo" aria-labelledby="repo-h">
+    <div class="wrap">
+      <div class="repo-grid">
+        <div>
+          <h2 id="repo-h">Plots, data and report</h2>
+          <p class="lead">tasks.py carries the four required plotting functions and the draw_frame hook, with comments and notes on the errors hit along the way. main.py loads data, fits the models and builds the grids; the report and figures sit under report/.</p>
+          <pre class="cmd" style="margin-top:var(--s-8)" aria-label="Output files produced by the completed run"><span class="c">outputs/</span>
+logistic_regions.png       forest_regions.png
+logistic_probabilities.png forest_probabilities.png
+boundary_3d.png            probability_3d.png
+<span class="c">report/figs/</span>
+task4_replay_frames.png    task4_accuracy_curve.png</pre>
+        </div>
+        <div class="repo__side">
+          <div class="repo-card">
+            <span class="k">GitHub repository</span>
+            <span class="path">github.com/Ressian/project2</span>
+            <ul>
+              <li>tasks.py: TODO A to D plus the draw_frame replay hook</li>
+              <li>main.py fits logistic regression and a random forest on the 70/30 split, seed 42</li>
+              <li>data/ holds the course snapshots learning_states.npz and learning_history.csv</li>
+              <li>report/ holds the LaTeX write-up and the replay frame sheet</li>
+            </ul>
+            <a class="btn" href="https://github.com/Ressian/project2" target="_blank" rel="noopener noreferrer">Open on GitHub <svg class="arr-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+          </div>
+        </div>
+      </div>
+      <footer class="foot">
+        <div class="foot__brand"><i class="logo-mark" aria-hidden="true"></i><b>self</b><span>blog</span></div>
+        <nav class="foot__nav" aria-label="Footer">
+          <a href="index.html">Home</a>
+          <a href="index.html#writing">Projects</a>
+          <a href="/journal/">Notes</a>
+          <a href="index.html#about">About</a>
+          <a href="index.html#contact">Contact</a>
+          <a href="https://github.com/Ressian" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </nav>
+        <span>self blog · 2026</span>
+      </footer>
+    </div>
+  </section>
+</main>
+
+</body>
+</html>

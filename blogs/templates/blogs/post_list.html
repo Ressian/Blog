@@ -1,0 +1,104 @@
+{% extends "blogs/base.html" %}
+{% block body_class %}jlist-page{% endblock %}
+
+{% block content %}
+<section class="jhero" aria-labelledby="journal-title">
+  <div class="jwrap jhero-grid">
+    <div class="jhero-copy">
+      <p class="jkicker">Notes · {{ posts|length }} entries</p>
+      <h1 id="journal-title">Notes on building AI systems, mostly on a local CPU.</h1>
+      <p class="jhero-deck">Long reads from three repositories: a face scorer measured against its own target, an image encoder rebuilt stage by stage, and a classifier whose boundary redraws as it trains.</p>
+      <div class="jbyline">
+        <span class="jmonogram" aria-hidden="true">L</span>
+        <div>
+          <strong>Lin</strong>
+          <span>Writes about local AI apps, vision models and the gap between a demo and a measured result.</span>
+        </div>
+      </div>
+      <div class="jhero-actions">
+        <a class="jbtn" href="#archive">Read all notes <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
+        <a class="jbtn jbtn--ghost" href="/#writing">Browse projects</a>
+      </div>
+    </div>
+
+    <div class="jhero-feature">
+      {% if featured %}
+      <a class="jfeature" href="{{ featured.get_absolute_url }}" aria-label="Read the latest note: {{ featured.title }}">
+        <div class="jfeature__art">
+          {% if featured.hero_key == "face" %}{% include "blogs/exhibits/hero_face.html" %}
+          {% elif featured.hero_key == "rebuild" %}{% include "blogs/exhibits/hero_rebuild.html" %}
+          {% else %}<div class="jfeature__plate"><span>Latest note</span><strong>{{ featured.date_added|date:"M Y" }}</strong></div>{% endif %}
+        </div>
+        <div class="jfeature__body">
+          <div class="jfeature__top"><span>Latest note</span><span>{{ featured.date_added|date:"M j, Y" }} · {{ featured.read_minutes }} min</span></div>
+          <h2>{{ featured.title }}</h2>
+          <p>{{ featured.deck }}</p>
+          <div class="jfeature__foot">
+            <span>By {{ featured.author_name }}</span>
+            <span class="jarrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          </div>
+        </div>
+      </a>
+      {% else %}
+      <div class="jempty-card">
+        <p class="jkicker">No notes yet</p>
+        <h2>The first note starts here.</h2>
+        <p>Sign in to publish one. Reading stays open to everyone.</p>
+        <a class="jbtn" href="{% url 'post_create' %}">Write the first post</a>
+      </div>
+      {% endif %}
+    </div>
+  </div>
+</section>
+
+<section class="jarchive" id="archive" aria-labelledby="archive-title">
+  <div class="jwrap">
+    <div class="jarchive-head">
+      <div>
+        <p class="jkicker">The archive</p>
+        <h2 id="archive-title">All notes, newest first</h2>
+      </div>
+      <p>Every note is public. Open one without an account; sign in only when you want to publish or edit your own.</p>
+    </div>
+
+    {% if posts %}
+    <ol class="jpostlist">
+      {% for post in posts %}
+      <li class="jpostrow">
+        <a class="jpostrow__link" href="{{ post.get_absolute_url }}" aria-label="Read {{ post.title }}">
+          <div class="jpostrow__meta">
+            <time datetime="{{ post.date_added|date:'Y-m-d' }}">{{ post.date_added|date:"M j, Y" }}</time>
+            <span>{{ post.topic }}</span>
+          </div>
+          <div class="jpostrow__main">
+            <h3>{{ post.title }}</h3>
+            <p>{{ post.deck }}</p>
+          </div>
+          <div class="jpostrow__side">
+            <span>{{ post.read_minutes }} min read</span>
+            <span class="jarrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          </div>
+        </a>
+      </li>
+      {% endfor %}
+    </ol>
+    {% else %}
+    <p class="jarchive-empty">No posts have been published. Sign in to write the first one.</p>
+    {% endif %}
+
+    <div class="jauthor">
+      <div>
+        <p class="jkicker">About the author</p>
+        <h2>Lin</h2>
+        <p>I build AI systems in small pieces and write down what the work teaches me. Lately that means a face-scoring app that runs on the local CPU, an image encoder rewritten in NumPy, and plots that show how a classifier decides.</p>
+        <p class="jauthor__quote">A score only means something when you can say how far off it is.</p>
+      </div>
+      <dl class="jauthor__facts">
+        <div><dt>Focus</dt><dd>Local AI apps and vision models</dd></div>
+        <div><dt>Builds with</dt><dd>PyTorch, NumPy, Matplotlib</dd></div>
+        <div><dt>Elsewhere</dt><dd><a href="/#about">About Lin</a></dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+{% endblock %}
