@@ -1,6 +1,10 @@
+from datetime import timedelta
+
 from django.contrib.auth import get_user_model
-from django.test import TestCase
+from django.template.defaultfilters import date as format_date
+from django.test import Client, TestCase
 from django.urls import reverse
+from django.utils import timezone
 
 from .models import BlogPost
 
@@ -23,10 +27,24 @@ class JournalPublicTests(TestCase):
         )
 
     def test_journal_list_is_public_and_shows_title_and_date(self):
+        older = BlogPost.objects.create(
+            title="An older note from the owner",
+            text="An earlier paragraph that should sit lower in the archive.",
+            owner=self.owner,
+            date_added=timezone.now() - timedelta(days=3),
+        )
         response = self.client.get(reverse("post_list"))
         self.assertEqual(response.status_code, 200)
         self.assertContains(response, "A note from the owner")
-        self.assertContains(response, "2026")
+        self.assertContains(response, "An older note from the owner")
+        # The date is checked against the stored value, not a hardcoded year.
+        added = timezone.localtime(self.post.date_added)
+        self.assertContains(
+            response,
+            f'<time datetime="{added:%Y-%m-%d}">{format_date(added, "M j, Y")}</time>',
+        )
+        body = response.content.decode()
+        self.assertLess(body.index(self.post.title), body.index(older.title))
         self.assertContains(response, "Read all notes")
         self.assertContains(response, "Sign in")
         self.assertNotContains(response, "Write a post")
@@ -185,6 +203,18 @@ class JournalPermissionTests(TestCase):
         self.assertEqual(response.status_code, 200)
         self.assertContains(response, "Edit this post")
 
+    def test_post_without_csrf_token_is_rejected_without_writing(self):
+        client = Client(enforce_csrf_checks=True)
+        client.force_login(self.owner)
+        before = BlogPost.objects.count()
+        response = client.post(
+            reverse("post_create"),
+            {"title": "No token post", "text": "This must never reach the database."},
+        )
+        self.assertEqual(response.status_code, 403)
+        self.assertEqual(BlogPost.objects.count(), before)
+        self.assertFalse(BlogPost.objects.filter(title="No token post").exists())
+
 
 class AccountFlowTests(TestCase):
     def test_signup_creates_user_and_signs_them_in(self):
@@ -311,3 +341,25 @@ class PostModelTests(TestCase):
         post = BlogPost.objects.create(owner=owner, title="Plain", text="Just a sentence.")
         self.assertEqual(post.topic, "Field note")
         self.assertEqual(post.read_minutes, 1)
+
+
+class AdminTests(TestCase):
+    """The superuser records posts in Django admin; staff-only access stays enforced."""
+
+    def test_admin_requires_a_staff_account(self):
+        changelist = reverse("admin:blogs_blogpost_changelist")
+        self.assertEqual(self.client.get(changelist).status_code, 302)
+        self.client.force_login(User.objects.get(username="kai"))
+        self.assertEqual(self.client.get(changelist).status_code, 302)
+
+    def test_superuser_adds_post_and_blank_owner_becomes_signed_in_user(self):
+        mina = User.objects.get(username="mina")
+        self.client.force_login(mina)
+        response = self.client.post(
+            reverse("admin:blogs_blogpost_add"),
+            {"title": "Added from admin", "text": "Entered by the superuser in Django admin."},
+        )
+        self.assertEqual(response.status_code, 302)
+        post = BlogPost.objects.get(title="Added from admin")
+        self.assertEqual(post.owner, mina)
+        self.assertIsNotNone(post.date_added)

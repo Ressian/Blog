@@ -5,6 +5,7 @@
 - Django 项目名：`Blog`（包目录 `Blog/`）
 - App 名：`blogs`
 - 数据模型：`BlogPost`（`title` / `text` / `date_added` / `owner`）
+- 运行环境：Python 3.10+（在 3.13.14 上验证）、Django 5.2.20（`requirements.txt` 固定版本）
 - 数据库：SQLite（`db.sqlite3`，由迁移自动创建并写入初始账号与两篇文章）
 
 ## 本地运行
@@ -45,7 +46,7 @@ python manage.py runserver
 |------|------|
 | 创建项目 `Blog`、app `blogs` | `Blog/settings.py`（`ROOT_URLCONF = "Blog.urls"`）、`blogs/` |
 | 模型 `BlogPost`：`title` / `text` / `date_added` / `owner` | `blogs/models.py`，`owner` 外键指向 `settings.AUTH_USER_MODEL`，按 `-date_added, -pk` 倒序 |
-| 超级用户在 admin 录入最初 2 篇短文 | `blogs/admin.py` 注册 `BlogPost`（列表显示标题 / 作者 / 时间）；迁移 `0002_seed_blog.py` 预置两篇初始博文 |
+| 超级用户在 admin 录入最初 2 篇短文 | `blogs/admin.py` 注册 `BlogPost`（列表显示标题 / 作者 / 时间）；新增表单作者留空时默认取当前登录用户；迁移 `0002_seed_blog.py` 预置两篇初始博文 |
 | 新建文章表单：输入标题和正文，自动把登录用户设为 `owner` | `PostForm`（`blogs/forms.py`）+ `post_create` 视图（`@login_required`，保存前 `post = form.save(commit=False); post.owner = request.user; post.save()`） |
 | 编辑文章表单：加载已有标题正文，保存时更新同一条记录 | `PostForm(instance=post)` + `post_edit` 视图，保存后重定向到详情页，刷新仍为新内容 |
 | 访客可读全部文章 | `/journal/`、`/journal/<pk>/` 无需登录；匿名访问不显示写作 / 编辑按钮 |
@@ -72,9 +73,10 @@ python manage.py runserver
 - **登录保护**：`post_create`、`post_edit` 使用 `@login_required`，`LOGIN_URL = "/accounts/login/"`，登录页带隐藏 `next` 字段，登录后回到原本想访问的页面。
 - **作者不可伪造**：`PostForm.Meta.fields = ["title", "text"]`，`owner` 不来自表单；创建时由 `post = form.save(commit=False); post.owner = request.user` 写入，编辑时 `owner` 保持不变，`date_added` 也不被修改。
 - **越权在表单之前拦截**：`post_edit` 取到文章后先判断 `post.owner_id != request.user.id`，不相等就渲染 403 页面并返回 `status=403`，请求数据从未进入表单或模型。
-- **CSRF**：所有 POST 表单带 `{% csrf_token %}`，Django 默认开启 CSRF 校验。
+- **CSRF**：所有 POST 表单带 `{% csrf_token %}`，Django 默认开启 CSRF 校验；测试用 `Client(enforce_csrf_checks=True)` 验证缺少 token 的 POST 返回 403 且不写库。
+- **后台录入**：`/admin/` 仅 staff / superuser 可进；新增博文时 `owner` 可留空，由 admin 表单取当前登录用户，选择其他作者时以所选为准。
 - **输出转义**：模板自动转义；文章正文由 `blogs/render.py` 先整体转义，再只放行少量安全标记（`##` 标题、`>` 引用、`-` 列表、`**加粗**`、行内代码、`[文字](链接)`、内置 SVG 图表），不会执行用户提交的 HTML / 脚本。
-- **测试覆盖**：`blogs/tests.py` 共 24 个测试，覆盖公开阅读、越权 403、匿名重定向、作者编辑、表单校验、登录 / 退出 / 注册与作业场景。
+- **测试覆盖**：`blogs/tests.py` 共 27 个测试（6 个测试类），覆盖公开阅读与日期倒序、越权 403、匿名重定向、作者编辑、表单校验、CSRF 拒绝、登录 / 退出 / 注册、后台录入与作业场景。
 
 ## 目录结构
 
@@ -93,22 +95,20 @@ blog/
 │  ├─ forms.py                  # PostForm、JournalLoginForm、SignupForm
 │  ├─ views.py                  # post_list / post_detail / post_create / post_edit / signup / 403 / 404
 │  ├─ urls.py                   # /journal/ 路由
-│  ├─ admin.py                  # BlogPost 管理配置
+│  ├─ admin.py                  # BlogPost 管理配置（列表 / 筛选 / 搜索，新增时作者可留空取当前用户）
 │  ├─ render.py                 # 正文安全渲染 + 内联 SVG 图表注册表
 │  ├─ seed_data.py              # 初始账号与两篇文章（供迁移使用）
 │  ├─ templates/                # base、post_list、post_detail、post_edit、403、404、登录注册、exhibits/*
 │  ├─ static/journal.css        # 博客视觉系统（黑白、响应式、打印友好）
 │  ├─ migrations/               # 0001_initial、0002_seed_blog、0003_notes_wording、0004_mina_account
-│  └─ tests.py                  # 24 个自动化测试
+│  └─ tests.py                  # 27 个自动化测试（6 个测试类）
 ├─ assets/                      # flow.js / flow.css（滚动神经网络背景）、szu-logo.png、ai-college-logo.png
 ├─ index.html, face-score-app.html, project1-numpy-student.html, project2.html, project.css
 ├─ report/                      # PDF 报告与生成材料（截图、LaTeX 源、Overleaf 上传包）
 │  ├─ 项目三_Blog_实验报告.pdf     # 最终提交版（深圳大学实验报告 LaTeX 模板，11 页）
 │  ├─ 项目三_Blog_实验报告.zip     # Overleaf 直接上传包（main.tex + figs/）
 │  ├─ szu-latex/                # LaTeX 源文件：main.tex、figs/、main.pdf
-│  ├─ report.html               # 早期网页版报告源文件
-│  ├─ shots/                    # 报告用截图（公开列表、Mina 编辑成功、Kai 被拒 403、后台等）
-│  └─ tools/capture.mjs         # 自动驱动浏览器截图的脚本（Node 22 + Edge/Chrome）
+│  └─ shots/                    # 报告原始截图（公开列表、Mina 编辑成功、Kai 被拒 403、后台等）
 └─ shots/                       # 开发期间的页面验证截图（未纳入版本库）
 ```
 
@@ -119,12 +119,19 @@ blog/
 
 正文以纯文本保存在 `text` 字段，支持少量写作标记：`## 小节标题`、`> 引用`、`- 列表`、`**加粗**`、`` `代码` ``、`[文字](链接)`、`[[hero:key]]`（头图）与 `[[exhibit:key]]`（内联图表）。
 
-## 测试
+## 测试与自检
 
 ```bash
+python manage.py check
+python manage.py makemigrations --check --dry-run
 python manage.py test
-# Ran 24 tests ... OK
+# System check identified no issues (0 silenced).
+# No changes detected
+# Ran 27 tests in ~4.6s — OK
 ```
+
+- 测试用独立的临时 SQLite 数据库，会先完整执行全部迁移（含种子数据），不会改动本地 `db.sqlite3`。
+- 新增或修改代码后，`makemigrations --check --dry-run` 返回 `No changes detected` 说明模型与迁移一致。
 
 ## 报告
 

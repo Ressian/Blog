@@ -406,7 +406,7 @@ def post_edit(request, pk):
 
 \subsection{自动化测试}
 
-执行 \code{python manage.py test}，5 个测试类共 24 项全部通过；测试使用独立临时数据库，在迁移完成后验证种子数据、公开阅读与全部分支权限：
+执行 \code{python manage.py test}，6 个测试类共 27 项全部通过；测试使用独立临时数据库，在迁移完成后验证种子数据、公开阅读、全部分支权限、CSRF 与后台录入：
 
 \begin{table}[H]
 \centering
@@ -415,14 +415,15 @@ def post_edit(request, pk):
 \toprule
 \textbf{测试类} & \textbf{数量} & \textbf{覆盖重点} \\
 \midrule
-JournalPublicTests    & 5 & 匿名访问列表与详情返回 200；标题与日期渲染；种子账号与两篇文章存在；内联 SVG 输出；用户 HTML 被转义 \\
-JournalPermissionTests & 8 & 匿名 GET / POST 新建与编辑均 302 且不新增记录；发布时 owner 取当前用户；空字段被拒；作者编辑更新同一条记录；他人 GET / POST 均 403 且不改数据；作者可见编辑入口 \\
+JournalPublicTests    & 5 & 匿名访问列表与详情返回 200；标题与按存储时间渲染的日期；列表按时间倒序；种子账号与两篇文章存在；内联 SVG 输出；用户 HTML 被转义 \\
+JournalPermissionTests & 9 & 匿名 GET / POST 新建与编辑均 302 且不新增记录；发布时 owner 取当前用户；空字段被拒；作者编辑更新同一条记录；他人 GET / POST 均 403 且不改数据；作者可见编辑入口；缺 CSRF token 的 POST 返回 403 且不写库 \\
 AccountFlowTests      & 5 & 注册后自动登录；两次密码不一致被拒；登录 / 退出；带 next 登录后返回原地址；错误密码提示 \\
 AssignmentScenarioTests & 4 & 作业权限表四行：访客阅读、访客被要求登录、Mina 发布并改标题、Kai 编辑 Mina 的文章被拒 \\
 PostModelTests        & 2 & 主题默认值；摘要与阅读时长等展示属性派生 \\
+AdminTests            & 2 & 非 staff 访问 admin 被重定向；超级用户在 admin 新增博文且作者留空时取当前登录用户 \\
 \bottomrule
 \end{tabularx}
-\caption{自动化测试分布（共 24 项，全部通过）}
+\caption{自动化测试分布（共 27 项，全部通过）}
 \end{table}
 
 \subsection{证据一：公开首页与带日期的文章列表}
@@ -475,7 +476,7 @@ Kai 使用普通账号登录后直接访问 Mina 文章的编辑地址，视图�
 
 \subsection{证据五：超级用户后台维护博文}
 
-使用 \code{mina} 登录 \code{/admin/}，后台与前台共用同一个 \code{BlogPost} 模型：列表按日期倒序显示 Title、Owner、Date added，可按作者与日期筛选、按标题与正文搜索；新增表单包含四个字段，日期只读，未指定作者时自动填入当前用户（图~\ref{fig:admin}）。
+使用 \code{mina} 登录 \code{/admin/}，后台与前台共用同一个 \code{BlogPost} 模型：列表按日期倒序显示 Title、Owner、Date added，可按作者与日期筛选、按标题与正文搜索；新增表单包含四个字段，日期只读，作者留空时默认取当前登录用户（图~\ref{fig:admin}）。
 
 \begin{figure}[H]
 \centering
