@@ -1,0 +1,707 @@
+% ============================================================
+%  深圳大学实验报告（SZU Experiment Report Template）
+%  基于 https://github.com/ChaoFan996/Experiment-Report-Template-SZU
+%  课程：Python 程序设计 · 项目三 Web 开发：个人博客系统 Blog
+%  编译方式：XeLaTeX（Overleaf 中选择 XeLaTeX）
+% ============================================================
+
+\documentclass[a4paper,12pt]{article}
+
+% ----------------------------
+% 中文与字体支持
+% ----------------------------
+\usepackage{fontspec}
+\usepackage{xeCJK}
+\IfFontExistsTF{Noto Serif CJK SC}{%
+  \setCJKmainfont{Noto Serif CJK SC}%
+}{%
+  \setCJKmainfont{SimSun}%
+}
+\IfFontExistsTF{Microsoft YaHei}{\setCJKsansfont{Microsoft YaHei}}{}
+\IfFontExistsTF{Consolas}{\setmonofont{Consolas}[Scale=0.92]}{}
+
+% ----------------------------
+% 页面设置与常用宏包
+% ----------------------------
+\usepackage{geometry}
+\geometry{left=1in, right=1in, top=1in, bottom=1in}
+
+\usepackage{longtable}
+\usepackage{graphicx}
+\graphicspath{{figs/}}
+\usepackage{fancyhdr}
+\usepackage{tikz}
+\usetikzlibrary{calc, positioning, arrows.meta, shapes.geometric}
+\usepackage{verbatim}
+\usepackage{float}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{multirow}
+\usepackage{makecell}
+\usepackage{caption}
+\usepackage{enumitem}
+\usepackage{listings}
+\usepackage{titlesec}
+\usepackage{amsmath}
+\usepackage[hidelinks]{hyperref}
+
+% ----------------------------
+% 颜色与版式
+% ----------------------------
+\definecolor{ink}{HTML}{14110E}
+\definecolor{muted}{HTML}{6E675E}
+\definecolor{line}{HTML}{D8D1C5}
+\definecolor{codebg}{HTML}{F6F3EE}
+\definecolor{accent}{HTML}{8A4A34}
+\definecolor{dark}{HTML}{13110F}
+
+\hypersetup{
+  pdftitle={深圳大学实验报告：项目三 Web 开发个人博客系统 Blog},
+  pdfauthor={Lin Zhihui},
+  colorlinks=true, linkcolor=ink, urlcolor=ink, citecolor=ink
+}
+
+% 页眉页脚
+\pagestyle{fancy}
+\fancyhf{}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\headheight}{14pt}
+
+% 标题样式
+\titleformat{\section}{\Large\bfseries\color{ink}}{\thesection}{0.8em}{}[\vspace{1mm}{\color{line}\titlerule[0.6pt]}]
+\titlespacing*{\section}{0pt}{5mm}{3mm}
+\titleformat{\subsection}{\large\bfseries\color{ink}}{\thesubsection}{0.6em}{}
+\titlespacing*{\subsection}{0pt}{4mm}{2mm}
+
+% 图注
+\renewcommand{\figurename}{图}
+\renewcommand{\tablename}{表}
+\captionsetup{font=small, labelfont=bf, labelsep=quad, skip=2mm}
+
+% 行距
+\linespread{1.22}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+
+% 代码样式
+\lstset{
+  language=Python,
+  basicstyle=\ttfamily\footnotesize,
+  keywordstyle=\bfseries\color{ink},
+  commentstyle=\color{muted},
+  stringstyle=\color{accent},
+  backgroundcolor=\color{codebg},
+  frame=single,
+  rulecolor=\color{line},
+  breaklines=true,
+  breakatwhitespace=false,
+  columns=fullflexible,
+  keepspaces=true,
+  showstringspaces=false,
+  numbers=left,
+  numberstyle=\tiny\color{muted},
+  numbersep=7pt,
+  xleftmargin=2.0em,
+  framexleftmargin=1.6em,
+  aboveskip=2mm,
+  belowskip=2mm,
+  extendedchars=false
+}
+
+% 表格辅助
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcommand{\code}[1]{\texttt{\small #1}}
+\newcommand{\figleft}{%
+  \begin{tikzpicture}[remember picture, overlay]
+    \draw[line, line width=0.6pt]
+      ($(current page.north west)+(1.25in,-1.05in)$) rectangle
+      ($(current page.south east)+(-1.25in,1.15in)$);
+  \end{tikzpicture}%
+}
+
+% ============================================================
+%                      文档开始
+% ============================================================
+\begin{document}
+
+% ============================================================
+% 封面页
+% ============================================================
+\thispagestyle{empty}
+\begin{titlepage}
+    \centering
+    \vspace*{1.4cm}
+    \Huge{\textbf{深 \ 圳 \ 大 \ 学 \ 实 \ 验 \ 报 \ 告}}\\[1.5cm]
+
+    {\Large\textbf{课程名称}\quad\underline{\makebox[8cm][c]{Python程序设计}}}\\[0.5cm]
+    {\Large
+    \noindent\makebox[3.2cm][l]{\textbf{项目名称}}
+    \underline{\makebox[8cm][c]{项目三 \ Web 开发：Blog}}}\\[0.5cm]
+    {\Large
+    \noindent\makebox[3.2cm][l]{\textbf{学 \quad \quad 院}}
+    \underline{\makebox[8cm][c]{人工智能学院}}}\\[0.5cm]
+    {\Large
+    \noindent\makebox[3.2cm][l]{\textbf{专 \quad \quad 业}}
+    \underline{\makebox[8cm][c]{\phantom{计算机科学与技术}}}}\\[0.5cm]
+    {\Large
+    \noindent\makebox[3.2cm][l]{\textbf{指导教师}}
+    \underline{\makebox[8cm][c]{舒婷}}}\\[0.5cm]
+    {\Large
+    \noindent\makebox[3.2cm][l]{\textbf{报 \quad 告 \quad 人}}
+    \underline{\makebox[3cm][c]{Lin Zhihui}}
+    \hspace{0.5cm}
+    \textbf{学号}
+    \underline{\makebox[3cm][c]{\phantom{2023000000}}}}\\[0.5cm]
+    {\Large
+    \noindent\makebox[3.2cm][l]{\textbf{实验时间}}
+    \underline{\makebox[8cm][c]{2026 年 12 月}}}\\[0.5cm]
+    {\Large
+    \noindent\makebox[3.2cm][l]{\textbf{提交时间}}
+    \underline{\makebox[8cm][c]{2026 年 12 月 16 日}}}\\[1.5cm]
+
+    \vfill
+    \Large{\textbf{教务处制}}
+\end{titlepage}
+
+\newpage
+
+% ============================================================
+% 正文部分
+% ============================================================
+
+\section{实验目的（Objectives）}
+
+本实验以 Python 的 Django 框架为工具，完成课程项目三“Web 开发”的随笔型博客系统 \textbf{Blog}（应用 \textbf{blogs}）。实验目标如下：
+
+\begin{enumerate}[leftmargin=2em, itemsep=1pt]
+  \item 掌握 Django 的项目与应用组织方式，理解根路由（\code{ROOT\_URLCONF}）、视图、模板、静态资源与 SQLite 数据库之间的协作关系。
+  \item 掌握 ORM 模型定义与数据迁移，设计包含 \code{title}、\code{text}、\code{date\_added}、\code{owner} 四个字段的 \code{BlogPost} 模型，并用迁移写入初始账号与两篇示例博文。
+  \item 掌握 \code{ModelForm} 表单的创建、校验与复用，理解 \code{commit=False}、\code{instance=post} 对保存行为的影响。
+  \item 实现“访客公开阅读、登录后才能发布与编辑、只有作者本人可以修改”的访问权限模型，并给出可复现的测试与浏览器截图证据。
+  \item 将博客系统融入已有个人站点的黑白视觉体系，完成首页、列表页、详情页、登录 / 注册页与 403 页面的整体设计。
+\end{enumerate}
+
+\section{实验概述（Overview）}
+
+\subsection{技术选型与总体思路}
+
+实验使用 Python 3.13 与 Django 5.2.20，数据库采用 SQLite，前端沿用纯 HTML / CSS 与少量原生 JavaScript，不引入额外的前端框架。系统在保留原有作品集页面（首页与三个项目详情页）的基础上，新增 \code{/journal/} 栏目作为博文入口：
+
+\begin{itemize}[leftmargin=2em, itemsep=1pt]
+  \item 阅读路径完全公开：访客无需登录即可查看列表、详情、正文图表与后台配置好的全部文章。
+  \item 写作路径设置两道关卡：第一道由 \code{@login\_required} 判断是否登录，未登录一律 302 跳转到登录页；第二道仅作用于编辑，比较当前用户与文章 \code{owner}，不一致直接返回 403。
+  \item 页面视觉延续原个人站点的黑底、暖白字、发丝线与滚动神经网络背景，使博客与作品集看起来属于同一个站点。
+\end{itemize}
+
+\subsection{作业要求对照}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{0.27\linewidth}Y>{\raggedright\arraybackslash}p{0.215\linewidth}}
+\toprule
+\textbf{作业要求} & \textbf{本实验实现} & \textbf{位置} \\
+\midrule
+项目命名 Blog，应用命名 blogs & 项目包目录为 \code{Blog/}，\code{ROOT\_URLCONF = "Blog.urls"}；应用目录 \code{blogs/} 并注册到 \code{INSTALLED\_APPS} & \code{Blog/settings.py} \\
+模型 \code{BlogPost}：title、text、date\_added、owner & 四个字段完整实现；\code{owner} 为外键关联 \code{AUTH\_USER\_MODEL}，\code{on\_delete=CASCADE}；默认按 \code{-date\_added} 倒序 & \code{blogs/models.py} \\
+超级用户在 admin 录入最初 2 篇短文 & \code{BlogPost} 注册到 admin（标题 / 作者 / 时间列表、按作者与日期筛选）；迁移 \code{0002\_seed\_blog} 预置两篇初始文章，后台可继续新增与修改 & \code{blogs/admin.py}、\code{migrations/0002\_*} \\
+新建文章时自动设置 owner & \code{PostForm} 只暴露标题与正文；视图在保存前执行 \code{post.owner = request.user} & \code{blogs/forms.py}、\code{blogs/views.py} \\
+编辑文章时保存更新原记录 & 使用 \code{PostForm(request.POST, instance=post)} 绑定同一实例，保存后重定向到详情页，刷新仍为新内容 & \code{blogs/views.py} \\
+访客可公开阅读全部文章 & \code{/journal/} 与 \code{/journal/<pk>/} 不要求登录，匿名访问返回 200 且页面不出现写作 / 编辑入口 & \code{blogs/views.py} \\
+访客新增 / 编辑必须强制登录 & \code{@login\_required} 拦下 GET 与 POST，302 跳转到 \code{/accounts/login/?next=...} & \code{blogs/views.py} \\
+作者可编辑，他人被拒绝 & 在绑定表单之前比较 \code{post.owner\_id} 与 \code{request.user.id}，不等即渲染 403 页面，原记录保持不变 & \code{blogs/views.py} \\
+\bottomrule
+\end{tabularx}
+\caption{作业要求与实现对照}
+\end{table}
+
+\subsection{系统架构与页面跳转}
+
+系统采用标准 Django 三层结构：浏览器请求经根路由分发到 \code{blogs} 视图或原有静态页面；业务规则集中在视图与表单中；文章正文由安全渲染器转换为页面片段；模型通过 ORM 读写 SQLite。
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+  font=\footnotesize,
+  box/.style={draw=ink, rounded corners=2pt, align=center, minimum height=1.15cm, inner sep=3pt, fill=white},
+  arr/.style={-{Stealth[length=1.8mm]}, thick, draw=ink}
+]
+  \node[box, text width=2.0cm] (web) {浏览器\\页面 / 表单};
+  \node[box, text width=2.5cm, right=0.42cm of web] (urls) {\code{Blog/urls.py}\\根路由分发};
+  \node[box, text width=3.0cm, right=0.42cm of urls] (app) {\code{blogs} 应用\\视图 · 表单 · 模板};
+  \node[box, text width=2.3cm, right=0.42cm of app] (orm) {\code{models.py}\\ORM 读写};
+  \node[box, fill=dark, text=white, draw=dark, text width=2.1cm, right=0.42cm of orm] (db) {SQLite\\\code{BlogPost} · \code{User}};
+  \draw[arr] (web) -- (urls);
+  \draw[arr] (urls) -- (app);
+  \draw[arr] (app) -- (orm);
+  \draw[arr] (orm) -- (db);
+\end{tikzpicture}
+\caption{系统架构示意}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+  font=\footnotesize,
+  box/.style={draw=ink, rounded corners=2pt, align=center, minimum height=0.92cm, text width=2.55cm, inner sep=3pt, fill=white},
+  dec/.style={diamond, aspect=2.2, draw=ink, align=center, inner sep=1pt, fill=white, text width=1.75cm},
+  arr/.style={-{Stealth[length=1.8mm]}, thick, draw=ink},
+  noarr/.style={-{Stealth[length=1.8mm]}, thick, dashed, draw=accent}
+]
+  % A: reading path
+  \node[anchor=west, font=\scriptsize\bfseries] at (-1.25,0.85) {A · 公开阅读链（无需登录）};
+  \node[box] (home) at (0,0) {首页 \code{/}};
+  \node[box, right=0.65cm of home] (list) {Notes 列表\\\code{/journal/}};
+  \node[box, right=0.65cm of list] (detail) {博文详情\\\code{/journal/<pk>/}};
+  \draw[arr] (home) -- (list);
+  \draw[arr] (list) -- (detail);
+
+  % B: writing path
+  \node[anchor=west, font=\scriptsize\bfseries] at (-1.25,-1.0) {B · 写作 / 编辑权限链（登录 $\rightarrow$ 作者 $\rightarrow$ 表单）};
+  \node[box] (act) at (0,-2.0) {点击\\新建 / 编辑};
+  \node[dec, right=0.55cm of act] (auth) {已登录？};
+  \node[dec, right=0.55cm of auth] (owner) {是作者？};
+  \node[box, right=0.55cm of owner] (form) {表单\\新建或编辑};
+  \node[box, below=0.7cm of form] (save) {保存};
+  \node[box, right=0.6cm of save] (done) {详情页\\刷新仍保留};
+  \node[box, below=0.7cm of act] (login) {登录页\\\code{?next=原地址}};
+  \node[box, draw=accent, text=accent, below=0.7cm of owner] (deny) {403 拒绝\\原记录不变};
+
+  \draw[arr] (act) -- (auth);
+  \draw[arr] (auth) -- node[above, font=\scriptsize]{是} (owner);
+  \draw[arr] (owner) -- node[above, font=\scriptsize]{是} (form);
+  \draw[arr] (form) -- (save);
+  \draw[arr] (save) -- (done);
+  \draw[noarr] (auth) -- node[left, font=\scriptsize, text=accent]{否} (login);
+  \draw[noarr] (owner) -- node[left, font=\scriptsize, text=accent]{否} (deny);
+\end{tikzpicture}
+\caption{页面跳转与权限校验流程}
+\end{figure}
+
+页面跳转可概括为：阅读链无需登录；写作链在入口处先判断登录状态，再在编辑场景判断作者身份，任一条件不满足都不会进入表单绑定，更不会写入数据库。
+
+\subsection{演示账号}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\linewidth}{>{\ttfamily}l l Y}
+\toprule
+\textbf{用户名} & \textbf{密码} & \textbf{角色与用途} \\
+\midrule
+mina & MinaBlog!2026 & 超级用户 / 作者，公开署名 Lin，可登录 \code{/admin/} \\
+kai  & KaiBlog!2026  & 普通用户，用于验证非作者编辑被拒绝（403） \\
+\bottomrule
+\end{tabularx}
+\caption{演示账号}
+\end{table}
+
+\section{实现细节（Implementations）}
+
+\subsection{项目结构与路由}
+
+项目目录如下（省略虚拟环境、缓存与本地数据库等不提交内容）：
+
+\begin{lstlisting}[language=, numbers=none, basicstyle=\ttfamily\scriptsize, linewidth=\linewidth]
+blog/
+├── manage.py                 # DJANGO_SETTINGS_MODULE = "Blog.settings"
+├── requirements.txt          # Django==5.2.20
+├── README.md                 # 运行步骤、账号、路由与权限说明
+├── Blog/                     # 项目包：settings.py / urls.py / wsgi.py / asgi.py
+├── blogs/                    # 应用：models / forms / views / urls / admin / render / tests
+│   ├── migrations/           # 0001_initial ... 0004_mina_account
+│   ├── templates/blogs/      # base / post_list / post_detail / post_edit / 403 / 404
+│   └── static/journal.css    # 博客与长文阅读样式
+├── assets/ index.html ...    # 保留的作品集页面与滚动神经网络背景
+└── report/                   # 实验报告（HTML、SZU LaTeX 模板、截图）
+\end{lstlisting}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{0.32\linewidth} c Y}
+\toprule
+\textbf{路径} & \textbf{方法} & \textbf{说明} \\
+\midrule
+\code{/}、\code{/index.html} & GET & 个人站点首页（公开） \\
+\code{/journal/} & GET & 博文列表，按日期倒序（公开） \\
+\code{/journal/new/} & GET / POST & 新建博文，需登录 \\
+\code{/journal/<pk>/} & GET & 博文详情（公开） \\
+\code{/journal/<pk>/edit/} & GET / POST & 编辑博文，需登录且为作者 \\
+\code{/accounts/login/}、\code{/logout/}、\code{/signup/} & GET / POST & 登录、退出、注册 \\
+\code{/admin/} & GET / POST & Django 后台管理 \\
+\code{/assets/<path>} & GET & 静态资源（仅开发期由 Django 提供） \\
+\bottomrule
+\end{tabularx}
+\caption{主要 URL 路由}
+\end{table}
+
+路由在 \code{Blog/urls.py} 中按前缀分发：\code{/journal/} 交给 \code{blogs.urls}，\code{/accounts/} 使用 Django 内置认证视图，\code{/admin/} 为后台；静态首页、项目页与 \code{/assets/} 放在最后匹配，避免吞掉新增路由。
+
+\subsection{数据模型与迁移}
+
+\code{BlogPost} 只有作业要求的四个字段，展示需要的摘要、主题、阅读时长等均由模型属性从正文即时派生，不额外占用数据库列：
+
+\begin{lstlisting}
+class BlogPost(models.Model):
+    title = models.CharField(max_length=200)
+    text = models.TextField()
+    date_added = models.DateTimeField(default=timezone.now, db_index=True)
+    owner = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.CASCADE,
+        related_name="blog_posts",
+    )
+
+    class Meta:
+        ordering = ["-date_added", "-pk"]
+\end{lstlisting}
+
+迁移共四个，依次完成建表、写入初始数据与两次需求调整：
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\linewidth}{>{\ttfamily}l Y}
+\toprule
+\textbf{迁移文件} & \textbf{作用} \\
+\midrule
+0001\_initial     & 创建 \code{BlogPost} 表及四个字段、日期索引与外键 \\
+0002\_seed\_blog  & 创建账号 \code{mina}（超级用户，first\_name 为 Lin）与 \code{kai}，写入两篇初始博文，以标题判重，可重复执行 \\
+0003\_notes\_wording & 将栏目文案由 Journal 统一为 Notes，并同步已有正文中的措辞（可逆） \\
+0004\_mina\_account  & 把早期演示账号重命名为作业要求的 \code{mina}，先转移文章所有权再删除旧账号，保留数据 \\
+\bottomrule
+\end{tabularx}
+\caption{数据迁移及其作用}
+\end{table}
+
+\subsection{表单与校验}
+
+新建与编辑共用 \code{PostForm}。表单只暴露 \code{title} 与 \code{text}，\code{owner} 从不出现在可提交字段中，因此无法通过伪造请求参数改变作者：
+
+\begin{lstlisting}
+class PostForm(forms.ModelForm):
+    class Meta:
+        model = BlogPost
+        fields = ["title", "text"]
+
+    def clean_title(self):
+        title = self.cleaned_data["title"].strip()
+        if len(title) < 3:
+            raise forms.ValidationError("Use at least 3 characters for the title.")
+        return title
+
+    def clean_text(self):
+        text = self.cleaned_data["text"].strip()
+        if not text:
+            raise forms.ValidationError("Write the article text before publishing.")
+        if len(text) > 100_000:
+            raise forms.ValidationError("Keep the article under 100,000 characters.")
+        return text
+\end{lstlisting}
+
+校验先去除首尾空白：标题至少 3 个字符，正文非空且不超过 100,000 字符。\code{\_\_init\_\_} 中把必填提示改写为完整句子，避免空提交时出现生硬的默认报错。模板为表单添加 \code{novalidate}，由服务端统一给出错误信息。
+
+\subsection{视图与权限控制}
+
+权限规则集中在两个视图。新建视图的 \code{owner} 永远取自 \code{request.user}；编辑视图在绑定任何表单数据之前先比较作者，失败立即返回 403，POST 数据不会进入模型：
+
+\begin{lstlisting}
+@login_required
+def post_create(request):
+    if request.method == "POST":
+        form = PostForm(request.POST)
+        if form.is_valid():
+            post = form.save(commit=False)
+            post.owner = request.user
+            post.save()
+            return redirect(post.get_absolute_url())
+    else:
+        form = PostForm()
+    return render(request, "blogs/post_edit.html", {"form": form, "editing": False})
+
+@login_required
+def post_edit(request, pk):
+    post = get_object_or_404(BlogPost, pk=pk)
+    if post.owner_id != request.user.id:
+        return render(request, "blogs/403.html", {"post": post}, status=403)
+    if request.method == "POST":
+        form = PostForm(request.POST, instance=post)
+        if form.is_valid():
+            form.save()
+            return redirect(post.get_absolute_url())
+    else:
+        form = PostForm(instance=post)
+    return render(request, "blogs/post_edit.html",
+                  {"form": form, "editing": True, "post": post})
+\end{lstlisting}
+
+详情页模板只在作者本人访问时显示编辑入口，判断条件是登录且 \code{post.owner\_id == request.user.id}。因此访客看到的是登录 / 注册入口，非作者登录用户看不到 “Edit this post”，只有作者能看到编辑按钮。
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{0.23\linewidth} Y}
+\toprule
+\textbf{风险点} & \textbf{处理方式} \\
+\midrule
+伪造作者、越权修改 & \code{owner} 只在服务端赋值；编辑前校验作者，不匹配立即 403，不进入表单绑定，数据库记录保持不变 \\
+CSRF / XSS & 所有 POST 表单带 \code{\{\% csrf\_token \%\}}；正文先整体 HTML 转义，再由 \code{blogs/render.py} 按白名单套用标题、引用、列表、加粗、代码、链接与内置图表 \\
+密码安全 & 使用 Django 默认密码哈希与 \code{AuthenticationForm} 校验，页面不回显明文密码 \\
+\bottomrule
+\end{tabularx}
+\caption{安全边界与处理}
+\end{table}
+
+\subsection{种子数据与两篇初始博文}
+
+初始博文与账号由迁移 \code{0002\_seed\_blog} 一并写入，任何一台机器执行 \code{migrate} 都能得到一致的演示环境，无需手工在后台逐条录入。两篇文章都以已有项目中的真实数据为线索：
+
+\begin{itemize}[leftmargin=2em, itemsep=1pt]
+  \item \textbf{What the face scorer learned from missing its target}：复盘 \code{face-score-app}，讨论 68.09\% hit@0.5 与 80\% 目标的差距、MAE 0.42、Pearson 0.914，以及三类权重拆分与四道输入闸门。
+  \item \textbf{Rebuild the encoder, draw the boundary}：基于 \code{project1-numpy-student} 与 \code{project2}，说明 OpenCLIP ViT-B/32 在纯 NumPy 下的形状链（\code{[B,3,224,224] → [B,49,3072] → [B,50,768] → [B,512]}），以及 Iris 决策边界与 300 轮学习回放。
+\end{itemize}
+
+\subsection{界面与阅读体验}
+
+博客沿用个人站点的设计语言：黑色背景、暖白文字、细发丝线、Poppins 标题与 Source Serif 4 长文正文；列表与卡片使用无衬线字体，长文正文使用衬线字体，行高约 1.75。所有页面共用 \code{assets/flow.js}：一张铺满整页文档的神经网络背景随滚动加速脉冲传播，节点从页首 3 个输入扩散到中段 10 个、在页尾收拢为 3 个输出；在 \code{prefers-reduced-motion} 下只绘制静态一帧。
+
+\begin{figure}[H]
+\centering
+\begin{minipage}[t]{0.48\linewidth}
+  \centering
+  \includegraphics[width=\linewidth]{fig-article-top.png}
+  \caption{博文详情页顶部：分类标签、标题、导语、作者署名与日期}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\linewidth}
+  \centering
+  \includegraphics[width=\linewidth]{fig-home-hero.png}
+  \caption{个人站点首页：旋转玻璃方块 hero 与滚动神经网络背景}
+\end{minipage}
+\end{figure}
+
+文章详情页支持由 \code{\#\#}、\code{\#\#\#} 标记自动生成左侧目录，正文中可嵌入内联 SVG 图表；图表与文字使用同一套线框与颜色，缩放与打印都保持清晰。移动端在 640px 以下自动单列堆叠。
+
+\begin{figure}[H]
+\centering
+\begin{minipage}[t]{0.62\linewidth}
+  \centering
+  \includegraphics[width=\linewidth]{fig-article-body.png}
+  \caption{正文局部：小节标题、列表与内联 SVG 图表}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.30\linewidth}
+  \centering
+  \includegraphics[width=0.90\linewidth]{fig-mobile.png}
+  \caption{390px 宽度下的移动端列表}
+\end{minipage}
+\end{figure}
+
+\section{实验结果（Results）}
+
+\subsection{自动化测试}
+
+在项目目录执行 \code{python manage.py test}，5 个测试类共 24 项全部通过。测试使用独立的临时数据库，在迁移完成后直接验证种子账号、两篇初始文章、公开阅读与全部权限分支。
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\linewidth}{>{\ttfamily}l c Y}
+\toprule
+\textbf{测试类} & \textbf{数量} & \textbf{覆盖重点} \\
+\midrule
+JournalPublicTests    & 5 & 匿名访问列表与详情返回 200；标题与日期渲染；种子账号与两篇文章存在；内联 SVG 输出；用户提交的 HTML 被转义 \\
+JournalPermissionTests & 8 & 匿名 GET / POST 新建与编辑均 302 且不新增记录；发布时 owner 取当前用户；空字段被拒并提示；作者编辑更新同一条记录；他人 GET / POST 均 403 且不改数据；作者可见编辑入口 \\
+AccountFlowTests      & 5 & 注册后自动登录；两次密码不一致被拒；登录 / 退出流程；带 next 登录后返回原地址；错误密码提示 \\
+AssignmentScenarioTests & 4 & 作业权限表四行：访客阅读、访客被要求登录、Mina 发布并改标题、Kai 编辑 Mina 的文章被拒 \\
+PostModelTests        & 2 & 主题默认值；摘要、阅读时长等展示属性的派生 \\
+\bottomrule
+\end{tabularx}
+\caption{自动化测试分布（共 24 项，全部通过）}
+\end{table}
+
+\subsection{证据一：公开首页与带日期的文章列表}
+
+未登录访客打开 \code{/journal/} 即可看到栏目介绍、作者署名、最新一篇特稿卡，以及下方按发布日期倒序排列的全部博文；每行包含日期、分类、标题、摘要与阅读时长，右侧导航只有 Sign in 与 Create account，没有 Write a post。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.62\linewidth]{fig-public-notes.png}
+\caption{未登录访客访问 \code{/journal/}：公开文章列表带日期显示}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.58\linewidth]{fig-public-archive.png}
+\caption{档案区局部放大：日期、分类标签、标题、摘要与阅读时长}
+\end{figure}
+
+\subsection{证据二：访客新增 / 编辑被强制登录}
+
+访客直接访问 \code{/journal/new/} 或某篇文章的编辑地址时，请求被 \code{@login\_required} 拦截，响应 302 并跳转到 \code{/accounts/login/?next=原地址}；登录成功后自动回到原本要访问的页面。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.74\linewidth]{fig-guest-login.png}
+\caption{访客访问新建页被重定向到登录页，地址携带 next 参数}
+\end{figure}
+
+\subsection{证据三：作者 Mina 发布博文并修改标题}
+
+为完整演示“先发布、再修改标题”，Mina 登录后先新建一篇短博文，再进入该文章的编辑页，只修改标题并保存。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.74\linewidth]{fig-mina-new.png}
+\caption{Mina 登录后在 \code{/journal/new/} 填写新博文，右上角显示账号 mina 与 Write a post}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.74\linewidth]{fig-mina-edit.png}
+\caption{Mina 在编辑页把标题改为新标题并保存，详情页出现 “Changes saved” 提示}
+\end{figure}
+
+保存后重新请求详情页（等价于浏览器刷新），标题仍为新标题，作者与发布日期不变，记录数量没有增加，说明编辑更新的是同一条 \code{BlogPost} 记录。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.68\linewidth]{fig-mina-reloaded.png}
+\caption{刷新后修改仍然保留：标题为新标题，署名与日期不变}
+\end{figure}
+
+\subsection{证据四：Kai 编辑 Mina 的博文被拒绝}
+
+Kai 使用普通账号登录后直接访问 Mina 文章的编辑地址 \code{/journal/<pk>/edit/}，视图在绑定表单之前发现作者不匹配，返回 HTTP 403 页面；原文章内容与标题保持不变。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.76\linewidth]{fig-kai-refused.png}
+\caption{Kai 尝试编辑他人博文：403 页面说明 Only Lin can edit，并提供阅读与返回入口}
+\end{figure}
+
+被拒绝的只是“编辑”。Kai 仍然可以正常阅读 Mina 的全文，但详情页不会出现 Edit this post 按钮，因为模板只在当前登录用户是作者时才渲染该入口。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.76\linewidth]{fig-kai-reads.png}
+\caption{Kai 登录状态下阅读 Mina 的文章：可读全文，但无编辑入口}
+\end{figure}
+
+\subsection{证据五：超级用户后台维护博文}
+
+作业要求由超级用户在 admin 管理站点录入最初的短文。使用 \code{mina} 登录 \code{/admin/}，后台使用同一个 \code{BlogPost} 模型与数据库记录：列表按日期倒序显示 Title、Owner、Date added，可按作者与日期筛选、按标题与正文搜索；新增表单包含四个字段，日期只读，未指定作者时自动填入当前用户。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.76\linewidth]{fig-admin-list.png}
+\caption{admin 后台的 Blog posts 列表：两篇初始文章，作者均为 mina}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.62\linewidth]{fig-admin-add.png}
+\caption{admin 后台新增博文表单：Title、Text、Owner、Date added}
+\end{figure}
+
+\section{讨论（Discussion）}
+
+\subsection{关键设计取舍}
+
+\begin{enumerate}[leftmargin=2em, itemsep=2pt]
+  \item \textbf{权限判断顺序}：越权检查放在表单绑定之前，非作者得到的是 403 页面，而不是一个仍可提交的表单。判断顺序“登录 → 作者 → 表单”比事后过滤更可靠，也让“被拒绝时不改数据”成为结构上的保证。
+  \item \textbf{owner 不进入表单}：\code{PostForm} 只包含标题与正文，作者由视图从 \code{request.user} 赋值，用户无法通过修改请求参数伪造作者。
+  \item \textbf{编辑复用同一实例}：\code{PostForm(request.POST, instance=post)} 让模型表单执行 UPDATE 而不是 INSERT，避免编辑产生重复文章，并用测试锁定文章数量不变。
+  \item \textbf{种子数据即文档}：账号、两篇文章与迁移一起进入版本库，任何机器执行 \code{migrate} 都能复现同样的演示环境；账号改名等需求用独立迁移完成并保留文章外键。
+\end{enumerate}
+
+\subsection{开发中的问题与修复}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{0.27\linewidth} Y}
+\toprule
+\textbf{问题} & \textbf{原因与处理} \\
+\midrule
+空标题提示不是预期文案 & Django 的必填校验先于 \code{clean\_title} 执行；在 \code{PostForm.\_\_init\_\_} 中覆盖 \code{required} 提示后统一为完整句子 \\
+新增路由与既有首页冲突 & 将静态首页放在根路由最后，\code{/journal/}、\code{/accounts/}、\code{/assets/} 优先匹配，原有作品集页面继续可访问 \\
+演示账号与作业要求不一致 & 新增迁移 \code{0004\_mina\_account} 把早期账号 \code{lin} 重命名为 \code{mina}，先转移文章再删除旧账号，保留数据与权限 \\
+编辑操作可能产生重复文章 & 若使用不带 \code{instance} 的 \code{PostForm(request.POST)} 会新建记录；改为 \code{instance=post} 并用测试断言文章数不变 \\
+卡片摘要与正文导语不同步 & 摘要、主题与阅读时长统一由模型属性从正文派生，避免两处手写文案漂移 \\
+\bottomrule
+\end{tabularx}
+\caption{问题记录与修复}
+\end{table}
+
+\subsection{不足与改进方向}
+
+当前实现聚焦于作业要求的核心权限模型与阅读体验，仍有可继续完善之处：可增加文章删除确认与草稿状态；将评论或订阅拆成独立模型；部署时关闭 \code{DEBUG}、使用环境变量管理密钥，并执行 \code{collectstatic} 将静态资源交给 Web 服务器托管；在既有 24 项测试之外补充浏览器端到端测试，覆盖登录跳转与表单交互。
+
+\subsection{实验总结}
+
+本实验完成了作业要求的全部功能点，并把权限规则同时落实在视图、表单、模板与测试四个层面：访客可以无障碍地阅读，任何写入都需要登录，而修改只属于文章作者本人。界面延续了个人站点的黑白风格与滚动神经网络背景，两篇博文以已有项目中的真实数据为线索，使博客、作品集与实验内容形成统一的整体。
+
+% ============================================================
+% 批阅与成绩评定页
+% ============================================================
+\newpage
+\thispagestyle{empty}
+\begingroup
+\linespread{1.0}\selectfont
+\setlength{\parskip}{0pt}
+
+\begin{tikzpicture}[remember picture, overlay]
+  \draw[thick]
+    ($(current page.north west)+(2cm,-3cm)$)
+    rectangle
+    ($(current page.south east)+(-2cm,3.5cm)$);
+\end{tikzpicture}
+
+\vspace{1cm}
+
+\noindent \textbf{指导教师批阅意见：}
+\vspace{6cm}
+\hfill
+
+\vspace{1cm}
+
+\noindent \textbf{成绩评定：}
+\vspace{2cm}
+\hfill
+
+\vspace{1cm}
+
+\noindent
+\hfill
+\textbf{指导教师签字：}\quad\quad\quad\quad\quad\\[0.5cm]
+
+\hfill
+\textbf{年}\quad\quad
+\textbf{月}\quad\quad
+\textbf{日}\quad
+
+\vspace{1cm}
+
+\noindent \textbf{备注：}
+
+\begin{tikzpicture}[remember picture, overlay]
+  \node[
+    anchor=north west,
+    inner sep=0pt,
+    text width=\dimexpr\paperwidth-4cm\relax
+  ] at ($(current page.south west)+(2cm,3.1cm)$) {
+    \begin{minipage}{\dimexpr\paperwidth-4cm\relax}
+      \small
+      \noindent
+      \textbf{注：}\;1、报告内的项目或内容设置，可根据实际情况加以调整和补充。\\[0.2cm]
+      \phantom{\textbf{注：}\;}2、教师批改学生实验报告时间应在学生提交实验报告时间后 10 日内。
+    \end{minipage}
+  };
+\end{tikzpicture}
+\par\endgroup
+
+\end{document}

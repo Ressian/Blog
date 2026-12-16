@@ -100,8 +100,10 @@ blog/
 ├─ assets/                      # flow.js / flow.css（滚动神经网络背景）、szu-logo.png、ai-college-logo.png
 ├─ index.html, face-score-app.html, project1-numpy-student.html, project2.html, project.css
 ├─ report/                      # PDF 报告与生成材料
-│  ├─ 项目三_Blog_实验报告.pdf
-│  ├─ report.html               # 报告源文件（可编辑后重新导出 PDF）
+│  ├─ 项目三_Blog_实验报告.pdf     # 最终提交版（深圳大学实验报告 LaTeX 模板，17 页）
+│  ├─ 项目三_Blog_实验报告.zip     # Overleaf 直接上传包（main.tex + figs/）
+│  ├─ szu-latex/                # LaTeX 源文件：main.tex、figs/、main.pdf
+│  ├─ report.html               # 早期网页版报告源文件
 │  ├─ shots/                    # 报告用截图（公开列表、Mina 编辑成功、Kai 被拒 403、后台等）
 │  └─ tools/capture.mjs         # 自动驱动浏览器截图的脚本（Node 22 + Edge/Chrome）
 └─ shots/                       # 开发期间的页面验证截图（未纳入版本库）
@@ -123,7 +125,11 @@ python manage.py test
 
 ## 报告
 
-`report/项目三_Blog_实验报告.pdf`：包含页面跳转流程、开发工作说明，以及作业要求的全部运行截图（公开首页的日期博文列表、Mina 编辑成功前后、Kai 编辑被拒 403、后台管理）。封面上的姓名 / 学号 / GitHub 链接请在 `report/report.html` 中补充后重新导出。
+`report/项目三_Blog_实验报告.pdf`（17 页）按深圳大学实验报告模板（XeLaTeX，`report/szu-latex/main.tex`）排版：实验目的、实验概述、实现细节、实验结果、讨论与总结，附批阅页；包含页面跳转流程图、架构图，以及作业要求的全部运行截图（公开首页的日期博文列表、访客被要求登录、Mina 编辑成功与刷新保留、Kai 编辑被拒 403、后台管理）。
+
+- Overleaf：新建项目 → Upload Project，上传 `report/项目三_Blog_实验报告.zip`，编译器选择 **XeLaTeX**。
+- 本地编译：在 `report/szu-latex/` 下执行 `xelatex main.tex` 两次（`remember picture` 批阅页需要第二遍定位）。
+- 封面上的专业、学号需按实际情况在 `main.tex` 中填写后重新编译。
 
 ## 环境变量
 
