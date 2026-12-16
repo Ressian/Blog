@@ -9,8 +9,11 @@
 
 ## 本地运行
 
+仓库里不包含数据库文件，任何人在自己的电脑上克隆后按下面步骤从零生成即可：
+
 ```bash
-cd blog
+git clone https://github.com/Ressian/Blog.git
+cd Blog
 python -m venv .venv
 # Windows: .venv\Scripts\activate    macOS / Linux: source .venv/bin/activate
 python -m pip install -r requirements.txt
@@ -18,14 +21,14 @@ python manage.py migrate          # 建表 + 写入初始账号（mina / kai）�
 python manage.py runserver
 ```
 
-打开：
+`runserver` 启动后，在**运行该命令的这台电脑**上打开以下地址（`127.0.0.1` 是本机回环地址，不是公网链接，别人无法远程访问；若部署到服务器，请换成服务器域名）：
 
-- 博客首页（公开）：<http://127.0.0.1:8000/journal/>
+- 博文首页（公开）：<http://127.0.0.1:8000/journal/>
 - 作品集首页：<http://127.0.0.1:8000/>
 - 管理后台：<http://127.0.0.1:8000/admin/>
 
-> 本机已带有迁移好并写入数据的 `db.sqlite3`，直接 `python manage.py runserver` 即可。
-> 如需重置数据库，删除 `db.sqlite3` 后重新执行 `python manage.py migrate`。
+> 首次运行必须先执行 `python manage.py migrate`；该命令会自动建表并写入两个演示账号与两篇初始博文，无需手工导入数据。
+> 如需重置数据库，删除本地生成的 `db.sqlite3` 后重新执行 `python manage.py migrate`。
 
 ## 账号
 
@@ -80,7 +83,7 @@ blog/
 ├─ manage.py
 ├─ requirements.txt
 ├─ README.md
-├─ db.sqlite3                   # 已迁移、已写入初始数据（可在本地重新生成）
+├─ db.sqlite3                   # 首次 migrate 时本地生成（不纳入版本库）
 ├─ Blog/                        # Django 项目包
 │  ├─ settings.py               # 配置：模板目录、静态资源、时区 Asia/Shanghai、ALLOWED_HOSTS
 │  ├─ urls.py                   # 根路由：静态页面 + /journal/ + /accounts/ + /admin/ + /assets/
@@ -99,7 +102,7 @@ blog/
 │  └─ tests.py                  # 24 个自动化测试
 ├─ assets/                      # flow.js / flow.css（滚动神经网络背景）、szu-logo.png、ai-college-logo.png
 ├─ index.html, face-score-app.html, project1-numpy-student.html, project2.html, project.css
-├─ report/                      # PDF 报告与生成材料
+├─ report/                      # PDF 报告与生成材料（截图、LaTeX 源、Overleaf 上传包）
 │  ├─ 项目三_Blog_实验报告.pdf     # 最终提交版（深圳大学实验报告 LaTeX 模板，17 页）
 │  ├─ 项目三_Blog_实验报告.zip     # Overleaf 直接上传包（main.tex + figs/）
 │  ├─ szu-latex/                # LaTeX 源文件：main.tex、figs/、main.pdf

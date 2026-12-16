@@ -9,7 +9,7 @@ import { fileURLToPath } from 'node:url';
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(HERE, '..', '..');
 const OUT = path.join(ROOT, 'report', 'shots');
-const BASE = process.env.BLOG_BASE || 'http://127.0.0.1:8001';
+const BASE = process.env.BLOG_BASE || 'http://127.0.0.1:8000';
 const W = 1440, H = 900;
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const profile = fs.mkdtempSync(path.join(os.tmpdir(), 'admin-shot-'));
