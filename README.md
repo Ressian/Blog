@@ -139,7 +139,7 @@ python manage.py test
 
 - Overleaf：新建项目 → Upload Project，上传 `report/项目三_Blog_实验报告.zip`（约 0.6 MB，8 张截图已压成 900px 内的 JPEG），编译器选择 **XeLaTeX**。
 - 本地编译：在 `report/szu-latex/` 下执行 `xelatex main.tex` 两次（`remember picture` 批阅页需要第二遍定位）。
-- 封面上的专业、学号需按实际情况在 `main.tex` 中填写后重新编译。
+- 封面上的学号需按实际情况在 `main.tex` 中填写后重新编译（专业已填为人工智能）。
 
 ## 环境变量
 
